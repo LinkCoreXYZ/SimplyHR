@@ -1,5 +1,6 @@
 import { query } from '@/lib/db';
 import { HttpError } from '@/lib/http';
+import { normalizeCurrency, normalizeTimezone } from '@/lib/preferences';
 import { DEFAULT_WORK_DAYS, DAY_LABELS, normalizeWorkDays, scheduledHours } from '@/lib/work';
 
 export const FREE_EMPLOYEE_LIMIT = 15;
@@ -22,6 +23,8 @@ export type CompanyRow = {
   late_grace_minutes: number;
   overtime_enabled: boolean;
   overtime_multiplier: number;
+  timezone: string;
+  currency: string;
   premium_until: string | Date | null;
   created_at: string | Date;
 };
@@ -38,6 +41,8 @@ export type CompanySettings = {
   lateGraceMinutes: number;
   overtimeEnabled: boolean;
   overtimeMultiplier: number;
+  timezone: string;
+  currency: string;
   createdAt: string;
 };
 
@@ -83,6 +88,8 @@ export function mapCompany(row: CompanyRow): CompanySettings {
     lateGraceMinutes: Math.max(0, Math.min(240, Number(row.late_grace_minutes) || 0)),
     overtimeEnabled: Boolean(row.overtime_enabled),
     overtimeMultiplier: Math.max(1, Math.min(5, Number(row.overtime_multiplier) || 1.5)),
+    timezone: normalizeTimezone(row.timezone),
+    currency: normalizeCurrency(row.currency),
     createdAt: new Date(row.created_at).toISOString(),
   };
 }

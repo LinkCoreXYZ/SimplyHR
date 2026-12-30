@@ -4,6 +4,7 @@ import { findAdminAccount } from '@/lib/admin-accounts';
 import {
   checkOwnerCredentials,
   normalizeEmail,
+  normalizeLogin,
   ownerEmail,
   ownerName,
   setSessionCookie,
@@ -19,10 +20,10 @@ type LoginBody = { email?: unknown; password?: unknown };
 export async function POST(request: Request) {
   try {
     const body = await readJson<LoginBody>(request);
-    const email = normalizeEmail(typeof body.email === 'string' ? body.email : '');
+    const email = normalizeLogin(typeof body.email === 'string' ? body.email : '');
     const password = typeof body.password === 'string' ? body.password : '';
-    if (!email || !password) throw new HttpError('Enter your email and password.', 400);
-    if (email.length > 254 || password.length > 200) throw new HttpError('Email or password is not correct.', 401);
+    if (!email || !password) throw new HttpError('Enter your email or mobile number and password.', 400);
+    if (email.length > 254 || password.length > 200) throw new HttpError('Email or mobile number, or password, is not correct.', 401);
 
     if (email === ownerEmail() && checkOwnerCredentials(email, password)) {
       await setSessionCookie({
@@ -59,7 +60,7 @@ export async function POST(request: Request) {
     }>('SELECT id, company_id, name, email, password_hash, active FROM employees WHERE email = $1', [email]);
     const employee = rows[0];
     if (!employee || !(await bcrypt.compare(password, employee.password_hash))) {
-      throw new HttpError('Email or password is not correct.', 401);
+      throw new HttpError('Email or mobile number, or password, is not correct.', 401);
     }
     if (!employee.active) throw new HttpError('This account is paused. Please contact your admin.', 403);
     const companies = await query<{ id: number }>('SELECT id FROM companies WHERE id = $1', [employee.company_id]);
