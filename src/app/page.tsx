@@ -58,7 +58,7 @@ export default async function HomePage() {
             </h1>
             <p>
               SimplyHR brings attendance, leave, payroll, hiring and staff records together — set up for your
-              business, in your time zone and currency.
+              business, your way.
             </p>
             <div className="landing-hero-cta">
               <Link className="landing-btn landing-btn-light landing-btn-lg" href="/signup">
