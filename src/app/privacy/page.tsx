@@ -8,7 +8,7 @@ export default function PrivacyPage() {
     <LegalPage title="Privacy Policy" updated="30 December 2026">
       <h2>1. Who we are</h2>
       <p>
-        SimplyHR is an HR workspace operated by LinkCore (“LinkCore”, “we”, “us”). This policy explains how we
+        SimplyHR is an HR workspace operated by LinkCore XYZ (“we”, “us”). This policy explains how we
         handle personal data when you use SimplyHR at <a href="https://simplyhr.linkcore.xyz">simplyhr.linkcore.xyz</a>.
         For privacy questions, write to <a href="mailto:info@linkcore.xyz">info@linkcore.xyz</a>.
       </p>
@@ -16,8 +16,8 @@ export default function PrivacyPage() {
       <h2>2. Your role and our role</h2>
       <p>
         Each business that creates a SimplyHR workspace controls the data it adds. The business decides which
-        employees, documents, attendance records, and payroll details to store. LinkCore processes that data only
-        to provide the service and to follow the business’s instructions. For account and billing data, LinkCore
+        employees, documents, attendance records, and payroll details to store. LinkCore XYZ processes that data only
+        to provide the service and to follow the business’s instructions. For account and billing data, LinkCore XYZ
         acts as the controller.
       </p>
 
