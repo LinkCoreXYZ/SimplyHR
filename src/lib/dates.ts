@@ -1,6 +1,12 @@
+import { DEFAULT_TIMEZONE, isValidTimezone, normalizeTimezone } from '@/lib/preferences';
 import { DEFAULT_WORK_DAYS, isWorkday as isWorkdayForSettings } from '@/lib/work';
 
-export const APP_TZ = process.env.APP_TIMEZONE?.trim() || 'Asia/Dhaka';
+export let APP_TZ = normalizeTimezone(DEFAULT_TIMEZONE);
+
+/** Update the default display time zone for this browser session. */
+export function setAppTimezone(value: string | null | undefined): void {
+  if (typeof value === 'string' && isValidTimezone(value)) APP_TZ = value.trim();
+}
 
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
 const MONTH_ONLY = /^\d{4}-\d{2}$/;

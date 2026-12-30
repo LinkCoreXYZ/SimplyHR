@@ -31,6 +31,14 @@ export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
 }
 
+/** Email addresses are lowercased; mobile numbers keep an optional leading + and drop separators. */
+export function normalizeLogin(identifier: string): string {
+  const raw = identifier.trim();
+  if (!raw) return '';
+  if (raw.includes('@')) return normalizeEmail(raw);
+  return raw.replace(/[\s\-()]/g, '');
+}
+
 export function ownerEmail(): string {
   return normalizeEmail(process.env.OWNER_EMAIL || process.env.ADMIN_EMAIL || '');
 }
