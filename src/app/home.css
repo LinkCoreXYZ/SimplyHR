@@ -23,7 +23,7 @@
     radial-gradient(circle at 82% 8%, rgba(75, 116, 255, 0.55) 0%, transparent 38%),
     radial-gradient(circle at 8% 96%, rgba(255, 112, 122, 0.3) 0%, transparent 34%),
     linear-gradient(155deg, #0a1633 0%, #122555 55%, #1a3575 100%);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .landing-hero-shell::after {
