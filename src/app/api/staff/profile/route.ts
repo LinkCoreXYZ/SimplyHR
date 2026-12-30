@@ -31,6 +31,7 @@ type ProfileDbRow = {
   emergency_contact_name: string;
   emergency_contact_number: string;
   nid_number: string;
+  passport_number: string;
   gender: string;
   date_of_birth: string | null;
   monthly_salary: number;
@@ -56,6 +57,7 @@ function mapProfile(row: ProfileDbRow) {
     emergencyContactName: row.emergency_contact_name,
     emergencyContactNumber: row.emergency_contact_number,
     nidNumber: row.nid_number,
+    passportNumber: row.passport_number,
     gender: row.gender,
     dateOfBirth: row.date_of_birth || '',
     monthlySalary: Number(row.monthly_salary),
@@ -112,7 +114,7 @@ export async function GET() {
     const rows = await query<ProfileDbRow>(
       `SELECT id, name, email, job_title, phone, profile_picture, marital_status, education, father_name, mother_name,
               present_address, permanent_address, blood_group, emergency_contact_name,
-              emergency_contact_number, nid_number, gender, to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth,
+              emergency_contact_number, nid_number, passport_number, gender, to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth,
               monthly_salary::float8 AS monthly_salary,
               to_char(joined_at, 'YYYY-MM-DD') AS joined_at, active
        FROM employees WHERE company_id = $1 AND id = $2`,
@@ -133,7 +135,7 @@ export async function PATCH(request: Request) {
     const rows = await query<ProfileDbRow>(
       `SELECT id, name, email, job_title, phone, profile_picture, marital_status, education, father_name, mother_name,
               present_address, permanent_address, blood_group, emergency_contact_name,
-              emergency_contact_number, nid_number, gender, to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth,
+              emergency_contact_number, nid_number, passport_number, gender, to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth,
               monthly_salary::float8 AS monthly_salary,
               to_char(joined_at, 'YYYY-MM-DD') AS joined_at, active
        FROM employees WHERE company_id = $1 AND id = $2`,
@@ -198,8 +200,12 @@ export async function PATCH(request: Request) {
     if (nextEmergencyContactNumber !== undefined) emergencyContactNumber = nextEmergencyContactNumber;
 
     let nidNumber = existing.nid_number;
-    const nextNidNumber = validateText(body.nidNumber, 'the NID number', 40);
+    const nextNidNumber = validateText(body.nidNumber, 'the government ID number', 40);
     if (nextNidNumber !== undefined) nidNumber = nextNidNumber;
+
+    let passportNumber = existing.passport_number;
+    const nextPassportNumber = validateText(body.passportNumber, 'the passport number', 40);
+    if (nextPassportNumber !== undefined) passportNumber = nextPassportNumber;
 
     let gender = existing.gender;
     const nextGender = validateChoice(body.gender, GENDER_OPTIONS);
@@ -222,16 +228,16 @@ export async function PATCH(request: Request) {
        SET name = $2, phone = $3, profile_picture = $4, marital_status = $5, education = $6, father_name = $7,
            mother_name = $8, present_address = $9, permanent_address = $10, blood_group = $11,
            emergency_contact_name = $12, emergency_contact_number = $13, nid_number = $14,
-           gender = $15, date_of_birth = $16::date,
-           password_hash = COALESCE($17, password_hash), updated_at = NOW()
-       WHERE id = $1 AND company_id = $18
+           passport_number = $15, gender = $16, date_of_birth = $17::date,
+           password_hash = COALESCE($18, password_hash), updated_at = NOW()
+       WHERE id = $1 AND company_id = $19
        RETURNING id, name, email, job_title, phone, profile_picture, marital_status, education, father_name, mother_name,
                  present_address, permanent_address, blood_group, emergency_contact_name,
-                 emergency_contact_number, nid_number, gender, to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth,
+                 emergency_contact_number, nid_number, passport_number, gender, to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth,
                  monthly_salary::float8 AS monthly_salary,
                  to_char(joined_at, 'YYYY-MM-DD') AS joined_at, active`,
       [session.id, name, phone, profilePicture, maritalStatus, education, fatherName, motherName, presentAddress,
-       permanentAddress, bloodGroup, emergencyContactName, emergencyContactNumber, nidNumber, gender, dateOfBirth, passwordHash,
+       permanentAddress, bloodGroup, emergencyContactName, emergencyContactNumber, nidNumber, passportNumber, gender, dateOfBirth, passwordHash,
        employee.companyId]
     );
 

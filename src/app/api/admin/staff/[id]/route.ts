@@ -56,7 +56,8 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     const bloodGroup = body.bloodGroup !== undefined ? validateChoice(body.bloodGroup, BLOOD_GROUP_OPTIONS) : existing.blood_group;
     const emergencyContactName = body.emergencyContactName !== undefined ? validateText(body.emergencyContactName, 'the emergency contact name', 80) : existing.emergency_contact_name;
     const emergencyContactNumber = body.emergencyContactNumber !== undefined ? validateText(body.emergencyContactNumber, 'the emergency contact number', 40) : existing.emergency_contact_number;
-    const nidNumber = body.nidNumber !== undefined ? validateText(body.nidNumber, 'the ID number', 40) : existing.nid_number;
+    const nidNumber = body.nidNumber !== undefined ? validateText(body.nidNumber, 'the government ID number', 40) : existing.nid_number;
+    const passportNumber = body.passportNumber !== undefined ? validateText(body.passportNumber, 'the passport number', 40) : existing.passport_number;
     const gender = body.gender !== undefined ? validateChoice(body.gender, GENDER_OPTIONS) : existing.gender;
     const dateOfBirth = body.dateOfBirth !== undefined ? validateDateOfBirth(body.dateOfBirth, company.timezone) : existing.date_of_birth;
     const monthlySalary = body.monthlySalary !== undefined ? validateSalary(body.monthlySalary) : Number(existing.monthly_salary);
@@ -74,17 +75,17 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
        SET name = $3, job_title = $4, department = $5, employment_type = $6, phone = $7, profile_picture = $8,
            marital_status = $9, education = $10, father_name = $11, mother_name = $12, present_address = $13,
            permanent_address = $14, blood_group = $15, emergency_contact_name = $16, emergency_contact_number = $17,
-           nid_number = $18, gender = $19, date_of_birth = $20::date, monthly_salary = $21, joined_at = $22::date,
-           active = $23, password_hash = COALESCE($24, password_hash), updated_at = NOW()
+           nid_number = $18, passport_number = $19, gender = $20, date_of_birth = $21::date, monthly_salary = $22, joined_at = $23::date,
+           active = $24, password_hash = COALESCE($25, password_hash), updated_at = NOW()
        WHERE id = $1 AND company_id = $2
        RETURNING id, company_id, name, email, job_title, department, employment_type, phone, profile_picture,
          marital_status, education, father_name, mother_name, present_address, permanent_address, blood_group,
-         emergency_contact_name, emergency_contact_number, nid_number, gender,
+         emergency_contact_name, emergency_contact_number, nid_number, passport_number, gender,
          to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth, monthly_salary::float8 AS monthly_salary,
          to_char(joined_at, 'YYYY-MM-DD') AS joined_at, active, created_at`,
       [id, session.companyId, name, jobTitle, department, employmentType, phone, profilePicture, maritalStatus, education,
        fatherName, motherName, presentAddress, permanentAddress, bloodGroup, emergencyContactName, emergencyContactNumber,
-       nidNumber, gender, dateOfBirth, monthlySalary, joinedAt, active, passwordHash]
+       nidNumber, passportNumber, gender, dateOfBirth, monthlySalary, joinedAt, active, passwordHash]
     );
 
     return NextResponse.json({ ok: true, employee: mapEmployee(updated[0]), message: `${name}’s details were updated.` });

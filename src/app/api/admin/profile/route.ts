@@ -32,6 +32,7 @@ type ProfileRow = {
   emergency_contact_name: string;
   emergency_contact_number: string;
   nid_number: string;
+  passport_number: string;
   gender: string;
   date_of_birth: string | null;
 };
@@ -52,6 +53,7 @@ function mapProfile(row: ProfileRow | null, email: string, fallbackName: string)
     emergencyContactName: row?.emergency_contact_name || '',
     emergencyContactNumber: row?.emergency_contact_number || '',
     nidNumber: row?.nid_number || '',
+    passportNumber: row?.passport_number || '',
     gender: row?.gender || '',
     dateOfBirth: row?.date_of_birth || '',
   };
@@ -80,7 +82,7 @@ export async function GET() {
     const rows = await query<ProfileRow>(
       `SELECT email, name, phone, profile_picture, marital_status, education, father_name, mother_name,
               present_address, permanent_address, blood_group, emergency_contact_name,
-              emergency_contact_number, nid_number, gender, to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth
+              emergency_contact_number, nid_number, passport_number, gender, to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth
        FROM admin_profiles WHERE email = $1 AND company_id = $2`,
       [email, session.companyId]
     );
@@ -99,7 +101,7 @@ export async function PATCH(request: Request) {
     const rows = await query<ProfileRow>(
       `SELECT email, name, phone, profile_picture, marital_status, education, father_name, mother_name,
               present_address, permanent_address, blood_group, emergency_contact_name,
-              emergency_contact_number, nid_number, gender, to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth
+              emergency_contact_number, nid_number, passport_number, gender, to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth
        FROM admin_profiles WHERE email = $1 AND company_id = $2`,
       [email, session.companyId]
     );
@@ -138,7 +140,8 @@ export async function PATCH(request: Request) {
     const permanentAddress = pickText(body, 'permanentAddress', 'the permanent address', 300, existing?.permanent_address || '');
     const emergencyContactName = pickText(body, 'emergencyContactName', 'the emergency contact name', 80, existing?.emergency_contact_name || '');
     const emergencyContactNumber = pickText(body, 'emergencyContactNumber', 'the emergency contact number', 40, existing?.emergency_contact_number || '');
-    const nidNumber = pickText(body, 'nidNumber', 'the NID number', 40, existing?.nid_number || '');
+    const nidNumber = pickText(body, 'nidNumber', 'the government ID number', 40, existing?.nid_number || '');
+    const passportNumber = pickText(body, 'passportNumber', 'the passport number', 40, existing?.passport_number || '');
 
     let dateOfBirth: string | null = existing?.date_of_birth || null;
     if (body.dateOfBirth !== undefined) {
@@ -163,7 +166,7 @@ export async function PATCH(request: Request) {
     await query(
       `INSERT INTO admin_profiles (email, company_id, name, phone, profile_picture, marital_status, education,
          father_name, mother_name, present_address, permanent_address, blood_group, emergency_contact_name,
-         emergency_contact_number, nid_number, gender, date_of_birth, password_hash, updated_at)
+         emergency_contact_number, nid_number, passport_number, gender, date_of_birth, password_hash, updated_at)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17::date,$18,NOW())
        ON CONFLICT (email) DO UPDATE SET
          company_id = EXCLUDED.company_id, name = EXCLUDED.name, phone = EXCLUDED.phone,
@@ -171,12 +174,12 @@ export async function PATCH(request: Request) {
          education = EXCLUDED.education, father_name = EXCLUDED.father_name, mother_name = EXCLUDED.mother_name,
          present_address = EXCLUDED.present_address, permanent_address = EXCLUDED.permanent_address,
          blood_group = EXCLUDED.blood_group, emergency_contact_name = EXCLUDED.emergency_contact_name,
-         emergency_contact_number = EXCLUDED.emergency_contact_number, nid_number = EXCLUDED.nid_number,
+         emergency_contact_number = EXCLUDED.emergency_contact_number, nid_number = EXCLUDED.nid_number, passport_number = EXCLUDED.passport_number,
          gender = EXCLUDED.gender, date_of_birth = EXCLUDED.date_of_birth,
          password_hash = COALESCE(EXCLUDED.password_hash, admin_profiles.password_hash), updated_at = NOW()`,
       [email, session.companyId, name, phone, profilePicture, maritalStatus, education, fatherName, motherName,
        presentAddress, permanentAddress, bloodGroup, emergencyContactName, emergencyContactNumber, nidNumber,
-       gender, dateOfBirth, passwordHash]
+       passportNumber, gender, dateOfBirth, passwordHash]
     );
 
     await syncAdminAccount(email, session.companyId, { name, passwordHash });
@@ -192,7 +195,7 @@ export async function PATCH(request: Request) {
       await setSessionCookie(newSession);
     }
 
-    return NextResponse.json({ ok: true, profile: mapProfile({ ...(existing || ({} as ProfileRow)), email, name, phone, profile_picture: profilePicture, marital_status: maritalStatus, education, father_name: fatherName, mother_name: motherName, present_address: presentAddress, permanent_address: permanentAddress, blood_group: bloodGroup, emergency_contact_name: emergencyContactName, emergency_contact_number: emergencyContactNumber, nid_number: nidNumber, gender, date_of_birth: dateOfBirth }, email, name), message: 'Your profile was updated.' });
+    return NextResponse.json({ ok: true, profile: mapProfile({ ...(existing || ({} as ProfileRow)), email, name, phone, profile_picture: profilePicture, marital_status: maritalStatus, education, father_name: fatherName, mother_name: motherName, present_address: presentAddress, permanent_address: permanentAddress, blood_group: bloodGroup, emergency_contact_name: emergencyContactName, emergency_contact_number: emergencyContactNumber,     nid_number: nidNumber, passport_number: passportNumber, gender, date_of_birth: dateOfBirth }, email, name), message: 'Your profile was updated.' });
   } catch (error) {
     return handleError(error);
   }
