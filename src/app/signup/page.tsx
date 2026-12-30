@@ -38,11 +38,11 @@ export default async function SignupPage() {
           <ul className="showcase-features">
             <li>
               <span className="feature-icon"><UsersRound size={19} /></span>
-              <div><strong>15 employees free</strong><span>Add your whole team, with roles, profiles, and logins.</span></div>
+              <div><strong>15 staff members free</strong><span>Add your whole team, with roles, profiles, and logins.</span></div>
             </li>
             <li>
               <span className="feature-icon"><CalendarClock size={19} /></span>
-              <div><strong>Your rules, your calendar</strong><span>Set working days, weekends, shift hours, breaks, and overtime rates.</span></div>
+              <div><strong>Your rules, your calendar</strong><span>Set working days, shift hours, breaks, overtime, time zone, and currency.</span></div>
             </li>
             <li>
               <span className="feature-icon"><BadgeCheck size={19} /></span>

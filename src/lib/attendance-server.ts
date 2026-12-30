@@ -72,8 +72,9 @@ export async function adminAttendanceForDate(
   companyId: number,
   date: string,
   today: string,
-  options: { workDays?: number[]; shiftStart?: string; lateGraceMinutes?: number; nowMs?: number } = {}
+  options: { workDays?: number[]; shiftStart?: string; lateGraceMinutes?: number; nowMs?: number; timezone?: string } = {}
 ): Promise<{ rows: AdminAttendanceRow[] }> {
+  const timeZone = options.timezone || APP_TZ;
   const workDays = options.workDays || DEFAULT_WORK_DAYS;
   const shiftStart = options.shiftStart || '09:00';
   const lateGrace = options.lateGraceMinutes ?? 10;
@@ -156,7 +157,7 @@ export async function adminAttendanceForDate(
       else if (row.on_leave) status = 'on_leave';
       else if (date < today && isWorkday(date, workDays) && !isHoliday) status = 'absent';
       else status = 'not_in';
-      const late = Boolean(attendance && localMinutes(attendance.clockIn, APP_TZ) > lateAfter);
+      const late = Boolean(attendance && localMinutes(attendance.clockIn, timeZone) > lateAfter);
       return {
         employeeId: row.id,
         name: row.name,
@@ -174,7 +175,7 @@ export async function adminAttendanceForDate(
   };
 }
 
-export async function closeStaleAttendance(companyId: number, employeeId: number, today: string): Promise<void> {
+export async function closeStaleAttendance(companyId: number, employeeId: number, today: string, timeZone = APP_TZ): Promise<void> {
   await query(
     `WITH stale AS (
        SELECT id, (work_date::timestamp + time '23:59:59') AT TIME ZONE $4 AS closed_at
@@ -185,13 +186,13 @@ export async function closeStaleAttendance(companyId: number, employeeId: number
      SET ended_at = s.closed_at
      FROM stale s
      WHERE b.attendance_id = s.id AND b.ended_at IS NULL`,
-    [companyId, employeeId, today, APP_TZ]
+    [companyId, employeeId, today, timeZone]
   );
   await query(
     `UPDATE attendance
      SET clock_out = (work_date::timestamp + time '23:59:59') AT TIME ZONE $4
      WHERE company_id = $1 AND employee_id = $2 AND clock_out IS NULL AND work_date < $3::date`,
-    [companyId, employeeId, today, APP_TZ]
+    [companyId, employeeId, today, timeZone]
   );
 }
 
