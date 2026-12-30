@@ -230,7 +230,7 @@ export function PayrollClient() {
       'Job title',
       'Status',
       `Monthly salary (${CURRENCY})`,
-      'Weekdays in month',
+      'Working days in month',
       'Working days counted',
       'Present days',
       'Paid leave days',
@@ -383,9 +383,9 @@ export function PayrollClient() {
           <div className="pay-note">
             <Info size={18} />
             <p>
-              <strong>How pay is calculated:</strong> monthly salary − (absent weekdays × daily rate) + bonus −
-              other deduction. Daily rate = monthly salary ÷ {data.totalWorkingDays} weekdays in {data.monthLabel}.
-              Approved leave is unpaid unless an admin marks it paid. Overtime uses the company rate from Company settings. Only completed weekdays are counted, so today never creates a deduction.
+              <strong>How pay is calculated:</strong> monthly salary − (absent working days × daily rate) + bonus −
+              other deduction. Daily rate = monthly salary ÷ {data.totalWorkingDays} working days in {data.monthLabel}.
+              Approved leave is unpaid unless an admin marks it paid. Overtime uses the company rate from Company settings. Only completed working days are counted, so today never creates a deduction.
             </p>
           </div>
 
@@ -424,7 +424,7 @@ export function PayrollClient() {
                     <span className="stat-label">Absence deduction</span>
                   </div>
                   <strong className="stat-value stat-money">−{money(data.summary.totalAbsenceDeduction)}</strong>
-                  <p className="stat-foot">Unpaid absent weekdays</p>
+                  <p className="stat-foot">Unpaid absent working days</p>
                 </article>
                 <article className="stat-card stat-amber stat-compact">
                   <div className="stat-top">
