@@ -27,7 +27,7 @@ SimplyHR is made for small and growing companies that want proper HR tools witho
 - Multiple office locations (branches, shops, or sites).
 - All features stay the same.
 
-Premium is a donation to LinkCore. It does not renew automatically.
+Premium is a donation to LinkCore XYZ. It does not renew automatically.
 
 ### How to get Premium
 
@@ -36,7 +36,7 @@ Premium is a donation to LinkCore. It does not renew automatically.
 3. Donate **BDT 3,500** at [linkcore.xyz/make-a-donation](https://www.linkcore.xyz/make-a-donation).
 4. Keep your donation receipt or transaction ID.
 5. In SimplyHR, press **“I donated — request Premium”** and add your receipt number if you have it.
-6. The LinkCore team checks the donation and enables Premium for 365 days. The new expiry date appears on the same page.
+6. The LinkCore XYZ team checks the donation and enables Premium for 365 days. The new expiry date appears on the same page.
 
 If Premium ends, your business returns to the free plan. Your data stays safe. Existing offices and employees keep working, but you cannot add employees past 15 or add new offices until Premium is active again.
 
@@ -181,7 +181,7 @@ You can open these pages from the sign-in page, the sign-up page, and the worksp
 
 ## Support
 
-SimplyHR is made by LinkCore.
+SimplyHR is made by LinkCore XYZ.
 
 - Email: **info@linkcore.xyz**
 - Website: [linkcore.xyz](https://www.linkcore.xyz)
