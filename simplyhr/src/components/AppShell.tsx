@@ -26,33 +26,233 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEfffV7BÂW6U&VbÂW6U7FFRÂG—R&V7DæöFRÒg&öÒw&V7Bs°¦–×÷'B²fF"Òg&öÒtö6ö×öæVçG2ôfF"s°¦–×÷'B²–ç7FÆÄ'WGFöâÒg&öÒtö6ö×öæVçG2ô–ç7FÆÄ'WGFöâs°¦–×÷'B²'&æBÒg&öÒtö6ö×öæVçG2ôÆövòs°¦–×÷'B²F†VÖUFövvÆRÒg&öÒtö6ö×öæVçG2õF†VÖUFövvÆRs°¦–×÷'B²7‚Òg&öÒtöÆ–"ö6Æ–VçBs°¦–×÷'BG—R²&öÆRÒg&öÒtöÆ–"öWF‚s° §G—Ræd—FVÒÒ°¢‡&Vc¢7G&–æs°¢Æ&VÃ¢7G&–æs°¢6†÷'DÆ&VÃó¢7G&–æs°¢–6öã¢ÇV6–FT–6öã°¢Öö&–ÆTÖVçSó¢&ööÆVã°§Ó° ¦6öç7BDÔ”åôäc¢æd—FVÕµÒÒ°¢²‡&Vc¢röFÖ–ârÂÆ&VÃ¢t÷fW'f–WrrÂ–6öã¢Æ–÷WDF6†&ö&BÒÀ¢²‡&Vc¢röFÖ–â÷7FfbrÂÆ&VÃ¢u7FfbrÂ–6öã¢W6W'5&÷VæBÒÀ¢²‡&Vc¢röFÖ–âöÆö6F–öç2rÂÆ&VÃ¢tÆö6F–öç2böff–6W2rÂ6†÷'DÆ&VÃ¢töff–6W2rÂ–6öã¢Ö–âÂÖö&–ÆTÖVçS¢G'VRÒÀ¢²‡&Vc¢röFÖ–âöGFVæFæ6RrÂÆ&VÃ¢tGFVæFæ6RrÂ–6öã¢6Æö6³2ÒÀ¢²‡&Vc¢röFÖ–âöÆVfW2rÂÆ&VÃ¢tÆVfR&WVW7G2rÂ6†÷'DÆ&VÃ¢tÆVfW2rÂ–6öã¢6ÆVæF$6†V6³"ÒÀ¢²‡&Vc¢röFÖ–â÷—&öÆÂrÂÆ&VÃ¢u6Æ'’6†VWBrÂ6†÷'DÆ&VÃ¢u6Æ'’rÂ–6öã¢vÆÆWD6&G2ÂÖö&–ÆTÖVçS¢G'VRÒÀ¢²‡&Vc¢röFÖ–âö†öÆ–F—2rÂÆ&VÃ¢t†öÆ–F—2rÂ–6öã¢6ÆVæF$F—2ÂÖö&–ÆTÖVçS¢G'VRÒÀ¢²‡&Vc¢röFÖ–âöææ÷Væ6VÖVçG2rÂÆ&VÃ¢tææ÷Væ6VÖVçG2rÂ–6öã¢ÖVv†öæRÂÖö&–ÆTÖVçS¢G'VRÒÀ¢²‡&Vc¢röFÖ–âö¦ö'2rÂÆ&VÃ¢t¦ö"÷Væ–æw2rÂ6†÷'DÆ&VÃ¢t¦ö'2rÂ–6öã¢'&–Vf66T'W6–æW72ÂÖö&–ÆTÖVçS¢G'VRÒÀ¢²‡&Vc¢röFÖ–âö6æF–FFW2rÂÆ&VÃ¢t6æF–FFW2rÂ–6öã¢W6W%6V&6‚ÂÖö&–ÆTÖVçS¢G'VRÒÀ¢²‡&Vc¢röFÖ–âööæ&ö&F–ærrÂÆ&VÃ¢töæ&ö&F–ærrÂ–6öã¢Æ—7D6†V6·2ÂÖö&–ÆTÖVçS¢G'VRÒÀ¢²‡&Vc¢röFÖ–âööff&ö&F–ærrÂÆ&VÃ¢töff&ö&F–ærrÂ–6öã¢Fö÷$÷VâÂÖö&–ÆTÖVçS¢G'VRÒÀ¢²‡&Vc¢röFÖ–â÷&Wf–Ww2rÂÆ&VÃ¢uW&f÷&Öæ6RrÂ–6öã¢F&vWBÂÖö&–ÆTÖVçS¢G'VRÒÀ¢²‡&Vc¢röFÖ–â÷G&–æ–æw2rÂÆ&VÃ¢uG&–æ–ærrÂ–6öã¢w&GVF–öä6ÂÖö&–ÆTÖVçS¢G'VRÒÀ¢²‡&Vc¢röFÖ–âö76WG2rÂÆ&VÃ¢t76WG2rÂ–6öã¢ÆF÷ÂÖö&–ÆTÖVçS¢G'VRÒÀ¢²‡&Vc¢röFÖ–âöFö7VÖVçG2rÂÆ&VÃ¢tFö7VÖVçG2rÂ–6öã¢f–ÆT6†V6³"ÂÖö&–ÆTÖVçS¢G'VRÒÀ¢²‡&Vc¢röFÖ–â÷6WGF–æw2rÂÆ&VÃ¢t6ö×ç’6WGF–æw2rÂ6†÷'DÆ&VÃ¢u6WGF–æw2rÂ–6öã¢6WGF–æw2ÒÀ¢²‡&Vc¢röFÖ–âöFÖ–ç2rÂÆ&VÃ¢tFÖ–ç2rÂ–6öã¢6†–VÆD6†V6²ÂÖö&–ÆTÖVçS¢G'VRÒÀ¢²‡&Vc¢röFÖ–â÷&öf–ÆRrÂÆ&VÃ¢t×’&öf–ÆRrÂ–6öã¢W6W%&÷VæBÂÖö&–ÆTÖVçS¢G'VRÒÀ¥Ó° ¦6öç7B5Ddeôäc¢æd—FVÕµÒÒ°¢²‡&Vc¢r÷7FfbrÂÆ&VÃ¢t×’F’rÂ–6öã¢F–ÖW"ÒÀ¢²‡&Vc¢r÷7FfböGFVæFæ6RrÂÆ&VÃ¢tGFVæFæ6RrÂ–6öã¢6ÆVæF$F—2ÒÀ¢²‡&Vc¢r÷7FfböÆVfRrÂÆ&VÃ¢tÆVfRrÂ–6öã¢6ÆVæF$6†V6³"ÒÀ¢²‡&Vc¢r÷7Ffb÷v÷&·Æ6RrÂÆ&VÃ¢uv÷&·Æ6RrÂ6†÷'DÆ&VÃ¢uv÷&·Æ6RrÂ–6öã¢ÖVv†öæRÒÀ¢²‡&Vc¢r÷7Ffb÷&öf–ÆRrÂÆ&VÃ¢u&öf–ÆRrÂ–6öã¢W6W%&÷VæBÂÖö&–ÆTÖVçS¢G'VRÒÀ¥Ó° ¦gVæ7F–öâ—47F—fR‡F†æÖS¢7G&–ærÂ‡&Vc¢7G&–ær“¢&ööÆVâ°¢–b†‡&VbÓÓÒröFÖ–ârÇÂ‡&VbÓÓÒr÷7Ffbr’&WGW&âF†æÖRÓÓÒ‡&Vc°¢&WGW&âF†æÖRÓÓÒ‡&VbÇÂF†æÖRç7F'G5v—F‚†G¶‡&VgÒö“°§Ð ¦W‡÷'BgVæ7F–öâ6†VÆÂ‡°¢&öÆRÀ¢W6W"À¢6ö×ç’À¢6†–ÆG&VâÀ§Ó¢°¢&öÆS¢&öÆS°¢W6W#¢²æÖS¢7G&–æs²VÖ–Ã¢7G&–æs²–Có¢çVÖ&W"ÂçVÆÃ²–ÖvSó¢7G&–ærÂçVÆÂÓ°¢6ö×ç“ó¢²æÖS¢7G&–æs²Æövó¢7G&–ærÒÂçVÆÃ°¢6†–ÆG&Vã¢&V7DæöFS°§Ò’°¢6öç7BF†æÖRÒW6UF†æÖR‚“°¢6öç7BæbÒ&öÆRÓÓÒvFÖ–âròDÔ”åôäbˆÕQ‘—ÓUŽÂˆÛÛœÝ›ÝÛS˜]ˆH˜]‹™š[\Š
-][JHOˆZ][K›[Øš[SY[JNÂˆÛÛœÝY[S˜]ˆH˜]‹™š[\Š
-][JHOˆ][K›[Øš[SY[JNÂˆÛÛœÝÛÙÙÚ[™ÓÝ]Ù]ÙÙÚ[™ÓÝ]HH\ÙTÝ]J˜[ÙJNÂˆÛÛœÝÛY[SÜ[‹Ù]Y[SÜ[—HH\ÙTÝ]J˜[ÙJNÂˆÛÛœÝY[T™YˆH\ÙT™YS]‘[[Y[Š[
-NÂ‚ˆ\ÙQY™™XÝ
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Avatar } from '@/components/Avatar';
+import { InstallButton } from '@/components/InstallButton';
+import { Brand } from '@/components/Logo';
+import { ThemeToggle } from '@/components/ThemeToggle';
+import { cx } from '@/lib/client';
+import type { Role } from '@/lib/auth';
 
+type NavItem = {
+  href: string;
+  label: string;
+  shortLabel?: string;
+  icon: LucideIcon;
+  mobileMenu?: boolean;
+};
 
-HOˆÂˆÙ]Y[SÜ[Š˜[ÙJNÂˆKÜ]˜[YWJNÂ‚ˆ\ÙQY™™XÝ
+const ADMIN_NAV: NavItem[] = [
+  { href: '/admin', label: 'Overview', icon: LayoutDashboard },
+  { href: '/admin/staff', label: 'Staff', icon: UsersRound },
+  { href: '/admin/locations', label: 'Locations & offices', shortLabel: 'Offices', icon: MapPin, mobileMenu: true },
+  { href: '/admin/attendance', label: 'Attendance', icon: Clock3 },
+  { href: '/admin/leaves', label: 'Leave requests', shortLabel: 'Leaves', icon: CalendarCheck2 },
+  { href: '/admin/payroll', label: 'Salary sheet', shortLabel: 'Salary', icon: WalletCards, mobileMenu: true },
+  { href: '/admin/holidays', label: 'Holidays', icon: CalendarDays, mobileMenu: true },
+  { href: '/admin/announcements', label: 'Announcements', icon: Megaphone, mobileMenu: true },
+  { href: '/admin/jobs', label: 'Job openings', shortLabel: 'Jobs', icon: BriefcaseBusiness, mobileMenu: true },
+  { href: '/admin/candidates', label: 'Candidates', icon: UserSearch, mobileMenu: true },
+  { href: '/admin/onboarding', label: 'Onboarding', icon: ListChecks, mobileMenu: true },
+  { href: '/admin/offboarding', label: 'Offboarding', icon: DoorOpen, mobileMenu: true },
+  { href: '/admin/reviews', label: 'Performance', icon: Target, mobileMenu: true },
+  { href: '/admin/trainings', label: 'Training', icon: GraduationCap, mobileMenu: true },
+  { href: '/admin/assets', label: 'Assets', icon: Laptop, mobileMenu: true },
+  { href: '/admin/documents', label: 'Documents', icon: FileCheck2, mobileMenu: true },
+  { href: '/admin/settings', label: 'Company settings', shortLabel: 'Settings', icon: Settings },
+  { href: '/admin/admins', label: 'Admins', icon: ShieldCheck, mobileMenu: true },
+  { href: '/admin/profile', label: 'My profile', icon: UserRound, mobileMenu: true },
+];
 
+const STAFF_NAV: NavItem[] = [
+  { href: '/staff', label: 'My day', icon: Timer },
+  { href: '/staff/attendance', label: 'Attendance', icon: CalendarDays },
+  { href: '/staff/leave', label: 'Leave', icon: CalendarCheck2 },
+  { href: '/staff/workplace', label: 'Workplace', shortLabel: 'Workplace', icon: Megaphone },
+  { href: '/staff/profile', label: 'Profile', icon: UserRound, mobileMenu: true },
+];
 
-HOˆÂˆYˆ
-[Y[SÜ[ŠH™]\›ŽÂˆ[˜Ý[Ûˆ[™TÚ[\Š]™[ˆ[Ý\ÙQ]™[
-HÂˆYˆ
-Y[T™Y‹˜Ý\œ™[	‰ˆ[Y[T™Y‹˜Ý\œ™[˜ÛÛZ[œÊ]™[\™Ù]\È›ÙJJHÙ]Y[SÜ[Š˜[ÙJNÂˆBˆ[˜Ý[Ûˆ[™RÙ^J]™[ˆÙ^X›Ø\™]™[
-HÂˆYˆ
-]™[šÙ^HOOH	Ñ\ØØ\IÊHÙ]Y[SÜ[Š˜[ÙJNÂˆBˆØÝ[Y[˜Y]™[\Ý[™\Š	Û[Ý\ÙYÝÛ‰Ë[™TÚ[\ŠNÂˆØÝ[Y[˜Y]™[\Ý[™\Š	ÚÙ^YÝÛ‰Ë[™RÙ^JNÂˆ™]\›ˆ
+function isActive(pathname: string, href: string): boolean {
+  if (href === '/admin' || href === '/staff') return pathname === href;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
-HOˆÂˆØÝ[Y[œ™[[Ý™Q]™[\Ý[™\Š	Û[Ý\ÙYÝÛ‰Ë[™TÚ[\ŠNÂˆØÝ[Y[œ™[[Ý™Q]™[\Ý[™\Š	ÚÙ^YÝÛ‰Ë[™RÙ^JNÂˆNÂˆKÛY[SÜ[—JNÂ‚ˆ\Þ[˜È[˜Ý[ÛˆÙÛÝ]
+export function AppShell({
+  role,
+  user,
+  company,
+  children,
+}: {
+  role: Role;
+  user: { name: string; email: string; id?: number | null; image?: string | null };
+  company?: { name: string; logo: string } | null;
+  children: ReactNode;
+}) {
+  const pathname = usePathname();
+  const nav = role === 'admin' ? ADMIN_NAV : STAFF_NAV;
+  const bottomNav = nav.filter((item) => !item.mobileMenu);
+  const menuNav = nav.filter((item) => item.mobileMenu);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
-HÂˆYˆ
-ÙÙÚ[™ÓÝ]
-H™]\›ŽÂˆÙ]ÙÙÚ[™ÓÝ]
-YJNÂˆžHÂˆ]ØZ]™]Ú
-	ËØ\KØ]]ÛÙÛÝ]	ËÈY]Ùˆ	ÔÔÕ	ÈJNÂˆHš[˜[HÂˆÚ[™ÝË›ØØ][Û‹š™YˆH	ËÛÙÚ[‰ÎÂˆBˆB‚ˆ™]\›ˆ
-ˆ]ˆÛ\ÜÓ˜[YOHœÚ[‚ˆÝ[OžØˆ˜]˜]\‹[Y[K]Ü˜\ÈÜÚ][ÛŽˆ™[]]™NÈ\Ü^Nˆ[›[™KY›^ÈBˆ˜]˜]\‹[Y[KX]ÛˆÂˆ\Ü^Nˆ[›[™KY›^ÈY[™ÎˆÈ›Ü™\ŽˆÈ›Ü™\‹\˜Y]\ÎˆL	NÂˆ˜XÚÙÜ›Ý[™ˆ˜[œÜ\™[ÈÝ\œÛÜŽˆÚ[\ŽÈ[™KZZYÚˆÂˆBˆ˜]˜]\‹[Y[HÈX^ZZYÚˆZ[ŠÌšMŒ
-NÈÝ™\™›ÝË^Nˆ]]ÎÈZ[‹]ÚYˆNLÈBˆ˜]˜]\‹[Y[H[YK[Y[KZ][HÈ^YXÛÜ˜][ÛŽˆ›Û™NÈBˆ›ÙÛË[X\šËXÝ\ÝÛHÈØš™XÝYš]ˆÛÛZ[ŽÈ˜XÚÙÜ›Ý[™ˆÙ™™ŽÈ›Ü™\‹\˜Y]\ÎˆLÜÈY[™ÎˆÜÈBˆ˜œ˜[™XÛÛ\[žHÈX^]ÚYˆMÍ\ÈÝ™\™›ÝÎˆY[ŽÈ^[Ý™\™›ÝÎˆ[\Ú\ÎÈBˆœÚYK[YØ[È\Ü^Nˆ›^È›^]Ü˜\ˆÜ˜\ÈØ\ˆ\ÈY[™ÎˆLÈ›Û\Ú^™NˆLK\È[™KZZYÚˆKÈBˆœÚYK[YØ[HÈÛÛÜŽˆ˜\ŠK\ÚYK[]]Y™Ø˜JŒÍ‹KL‹ŒŠJNÈ^YXÛÜ˜][ÛŽˆ›Û™NÈBˆœÚYK[YØ[NšÝ™\ˆÈÛÛÜŽˆÙ™™ŽÈ^YXÛÜ˜][ÛŽˆ[™\›[™NÈBˆœÚYK[YØ[Ü[ˆÈÛÛÜŽˆ™Ø˜JŒÍ‹KL‹ŒÍJNÈBˆOÜÝ[O‚ˆ\ÚYHÛ\ÜÓ˜[YOHœÚYX˜\ˆ‚ˆ]ˆÛ\ÜÓ˜[YOHœÚYKYXÛÜˆÚYKYXÛÜ‹[Û™Hˆ\šXKZY[HYHˆÏ‚ˆ]ˆÛ\ÜÓ˜[YOHœÚYKYXÛÜˆÚYKYXÛÜ‹]ÛÈˆ\šXKZY[HYHˆÏ‚ˆ]ˆÛ\ÜÓ˜[YOHœÚYX˜\‹Z[›™\ˆ‚ˆœ˜[™[YOH™\šÈˆÝX]O^Ü›ÛHOOH	ØYZ[‰ÈÈ	ÒˆÛÜšÜÜXÙIÈˆ	Ö[Ý\ˆÛÜšÈÜXÙIßH˜[YO^ØÛÛ\[žOË›˜[Y_HÙÛÏ^ØÛÛ\[žOË›ÙÛßHÏ‚ˆÛ\ÜÓ˜[YOHœÚYKZÚXÚÙ\ˆžÜ›ÛHOOH	ØYZ[‰ÈÈ	ÓX[˜YÙIÈˆ	Ó^HÛÜšÉßOÜ‚ˆ˜]ˆÛ\ÜÓ˜[YOHœÚYK[˜]ˆˆ\šXK[X™[H“XZ[ˆ˜]šYØ][Ûˆ‚ˆÛ˜]‹›X\
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
-][JHOˆÂˆÛÛœÝXÝ]™HH\ÐXÝ]™J]˜[YK][Kš™YŠNÂˆÛÛœÝXÛÛˆH][KšXÛÛŽÂˆ™]\›ˆ
-ˆ[šÂˆÙ^O^Ú][Kš™YŸBˆ™Y^Ú][Kš™YŸBˆÛ\ÜÓ˜[YO^ØÞ
-	ÜÚYK[[šÉËXÝ]™H	‰ˆ	ØXÝ]™IÊ_Bˆ\šXKXÝ\œ™[^ØXÝ]™HÈ	ÜYÙIÈˆ[™Yš[™YBˆ‚ˆXÛÛˆÚ^™O^ÌN_HÝ›ÚÙUÚY^ØXÝ]™HÈ‹ŒÈˆKŽ_HÏ‚ˆÜ[žÚ][K›X™[OÜÜ[‚ˆÓ[šÏ‚ˆ
-NÂˆJ_BˆÛ˜]‚‚ˆ]ˆÛ\ÜÓ˜[YOHœÚYKX›ÝÛH‚ˆ]ˆÛ\ÜÓ˜[YOHœÚYK[YØ[ˆ\šXK[X™[H“YØ[‚ˆ[šÈ™YH‹Üš]˜XÞH”š]˜XÞOÓ[šÏÜ[°­ÏÜÜ[[šÈ™YH‹Ý\›\È•\›\ÏÓ[šÏÜ[°­ÏÜÜ[[šÈ™YH‹ÜÙXÝ\š]H”ÙXÝ\š]OÓ[šÏ‚ˆÙ]‚ˆ[œÝ[]ÛˆÏ‚ˆ]ˆÛ\ÜÓ˜[YOHœÚ
+  useEffect(() => {
+    if (!menuOpen) return;
+    function handlePointer(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) setMenuOpen(false);
+    }
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') setMenuOpen(false);
+    }
+    document.addEventListener('mousedown', handlePointer);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handlePointer);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [menuOpen]);
+
+  async function logout() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } finally {
+      window.location.href = '/login';
+    }
+  }
+
+  return (
+    <div className="shell">
+      <style>{`
+        .avatar-menu-wrap { position: relative; display: inline-flex; }
+        .avatar-menu-button {
+          display: inline-flex; padding: 0; border: 0; border-radius: 50%;
+          background: transparent; cursor: pointer; line-height: 0;
+        }
+        .avatar-menu { max-height: min(72vh, 560px); overflow-y: auto; min-width: 190px; }
+        .avatar-menu .theme-menu-item { text-decoration: none; }
+        .logo-mark-custom { object-fit: contain; background: #fff; border-radius: 13px; padding: 3px; }
+        .brand-company { max-width: 175px; overflow: hidden; text-overflow: ellipsis; }
+        .side-legal { display: flex; flex-wrap: wrap; gap: 5px 8px; padding: 0 10px 8px; font-size: 11.5px; line-height: 1.4; }
+        .side-legal a { color: var(--side-muted, rgba(236, 241, 252, 0.62)); text-decoration: none; }
+        .side-legal a:hover { color: #fff; text-decoration: underline; }
+        .side-legal span { color: rgba(236, 241, 252, 0.35); }
+      `}</style>
+      <aside className="sidebar">
+        <div className="side-decor side-decor-one" aria-hidden="true" />
+        <div className="side-decor side-decor-two" aria-hidden="true" />
+        <div className="sidebar-inner">
+          <Brand theme="dark" subtitle={role === 'admin' ? 'HR workspace' : 'Your work space'} name={company?.name} logo={company?.logo} />
+          <p className="side-kicker">{role === 'admin' ? 'Manage' : 'My work'}</p>
+          <nav className="side-nav" aria-label="Main navigation">
+            {nav.map((item) => {
+              const active = isActive(pathname, item.href);
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cx('side-link', active && 'active')}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  <Icon size={19} strokeWidth={active ? 2.3 : 1.9} />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="side-bottom">
+            <div className="side-legal" aria-label="Legal">
+              <Link href="/privacy">Privacy</Link><span>Â·</span><Link href="/terms">Terms</Link><span>Â·</span><Link href="/security">Security</Link>
+            </div>
+            <InstallButton />
+            <div className="side-user">
+              <Avatar name={user.name} seed={user.id ?? user.email} src={user.image} size="sm" />
+              <div className="side-user-text">
+                <strong>{user.name}</strong>
+                <span>{role === 'admin' ? 'Administrator' : 'Staff'}</span>
+              </div>
+              <button type="button" className="side-logout" onClick={logout} disabled={loggingOut} aria-label="Sign out" title="Sign out">
+                <LogOut size={18} />
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <header className="mobile-top">
+        <Brand name={company?.name} logo={company?.logo} subtitle="HR workspace" />
+        <div className="mobile-top-actions">
+          <ThemeToggle compact />
+          <InstallButton compact />
+          <button type="button" className="icon-btn" onClick={logout} disabled={loggingOut} aria-label="Sign out">
+            <LogOut size={18} />
+          </button>
+          <div className="avatar-menu-wrap" ref={menuRef}>
+            <button
+              type="button"
+              className="avatar-menu-button"
+              onClick={() => setMenuOpen((value) => !value)}
+              aria-label="Account menu"
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+            >
+              <Avatar name={user.name} seed={user.id ?? user.email} src={user.image} size="sm" />
+            </button>
+            {menuOpen ? (
+              <div className="theme-menu avatar-menu" role="menu">
+                {menuNav.map((item) => {
+                  const active = isActive(pathname, item.href);
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      role="menuitem"
+                      className={cx('theme-menu-item', active && 'active')}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <Icon size={16} />
+                      <span>{item.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </header>
+
+      <main className="main">{children}</main>
+      <div className="theme-floating">
+        <ThemeToggle compact />
+      </div>
+
+      <nav className="bottom-nav" aria-label="Main navigation">
+        {bottomNav.map((item) => {
+          const active = isActive(pathname, item.href);
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cx('bottom-link', active && 'active')}
+              aria-current={active ? 'page' : undefined}
+            >
+              <span className="bottom-icon">
+                <Icon size={20} strokeWidth={active ? 2.4 : 1.9} />
+              </span>
+              <span>{item.shortLabel || item.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
+  );
+}
