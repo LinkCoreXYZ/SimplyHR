@@ -1,15 +1,27 @@
-export const CURRENCY = (process.env.NEXT_PUBLIC_CURRENCY || 'BDT').toUpperCase();
+import { DEFAULT_CURRENCY, isValidCurrency } from '@/lib/preferences';
 
-export function money(value: number | string, decimals?: boolean): string {
+export let CURRENCY = isValidCurrency(DEFAULT_CURRENCY) ? DEFAULT_CURRENCY : 'USD';
+
+/** Update the currency used by money() across the current browser session. */
+export function setCurrency(value: string | null | undefined): void {
+  if (typeof value === 'string' && isValidCurrency(value)) CURRENCY = value.trim().toUpperCase();
+}
+
+export function money(value: number | string, decimals?: boolean, currency = CURRENCY): string {
   const amount = Number(value) || 0;
   const hasCents = Math.abs(amount % 1) > 0.004;
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: CURRENCY,
-    currencyDisplay: 'narrowSymbol',
-    minimumFractionDigits: decimals || hasCents ? 2 : 0,
-    maximumFractionDigits: 2,
-  }).format(amount);
+  const code = isValidCurrency(currency) ? currency.toUpperCase() : CURRENCY;
+  try {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: code,
+      currencyDisplay: 'narrowSymbol',
+      minimumFractionDigits: decimals || hasCents ? 2 : 0,
+      maximumFractionDigits: 2,
+    }).format(amount);
+  } catch {
+    return `${code} ${amount.toFixed(decimals || hasCents ? 2 : 0)}`;
+  }
 }
 
 export function roundMoney(value: number): number {
