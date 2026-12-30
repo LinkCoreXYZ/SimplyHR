@@ -37,7 +37,7 @@
 
 .landing-nav-inner {
   position: relative;
-  z-index: 2;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
