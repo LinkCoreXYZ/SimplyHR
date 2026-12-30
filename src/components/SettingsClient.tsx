@@ -15,6 +15,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { Toast, type ToastState } from '@/components/Toast';
 import { Badge, EmptyState, ErrorPanel, PageHeader, PageLoader } from '@/components/ui';
+import { RegionalSettingsClient } from '@/components/RegionalSettingsClient';
 import { apiFetch, errorMessage } from '@/lib/client';
 import type { CompanySettings, PremiumState } from '@/lib/company';
 import { formatDateFromIso } from '@/lib/dates';
@@ -338,6 +339,8 @@ export function SettingsClient() {
           </button>
         </div>
       </form>
+
+      <RegionalSettingsClient />
 
       <section className="card card-pad" style={{ marginTop: 20, maxWidth: 980 }}>
         <div className="card-head">
