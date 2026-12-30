@@ -13,7 +13,7 @@ export function LogoMark({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={custom ? (src as string) : '/logo-v2.svg'}
+      src={custom ? (src as string) : '/api/logo'}
       alt=""
       width={size}
       height={size}
