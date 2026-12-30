@@ -49,6 +49,17 @@ export async function validateRecord(
       const employees = await query<{ id: number }>('SELECT id FROM employees WHERE id = $1 AND company_id = $2', [employeeId, companyId]);
       if (!employees[0]) throw new HttpError('That employee was not found in this company.', 400);
       result[field.key] = employeeId;
+    } else if (field.type === 'url') {
+      const value = String(raw).trim();
+      if (value.length > 1000) throw new HttpError(`Keep ${field.label.toLowerCase()} under 1000 characters.`, 400);
+      let parsed: URL;
+      try {
+        parsed = new URL(value);
+      } catch {
+        throw new HttpError(`Enter a full link for ${field.label.toLowerCase()}, starting with https://.`, 400);
+      }
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') throw new HttpError(`Enter a web link for ${field.label.toLowerCase()}, starting with https://.`, 400);
+      result[field.key] = value;
     } else {
       const value = String(raw).trim();
       const max = field.type === 'textarea' ? 4000 : 300;

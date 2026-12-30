@@ -135,6 +135,10 @@ export function SignupForm() {
         <span>Free plan: up to 15 employees, all HR tools, and your company logo. No card needed.</span>
       </div>
 
+      <p style={{ margin: '2px 0 0', textAlign: 'center', color: 'var(--muted)', fontSize: 12.5, lineHeight: 1.6 }}>
+        By creating an account, you agree to our <Link href="/terms" style={{ color: 'var(--blue-dark)', fontWeight: 700, textDecoration: 'none' }}>Terms of Service</Link> and <Link href="/privacy" style={{ color: 'var(--blue-dark)', fontWeight: 700, textDecoration: 'none' }}>Privacy Policy</Link>.
+      </p>
+
       <p style={{ margin: '2px 0 0', textAlign: 'center', color: 'var(--muted)', fontSize: 14 }}>
         Already have an account? <Link href="/login" style={{ color: 'var(--blue-dark)', fontWeight: 700, textDecoration: 'none' }}>Sign in</Link>
       </p>

@@ -88,6 +88,8 @@ export default async function LoginPage() {
         <p className="login-copyright">
           SimplyHR by LinkCore · Support: <a href="mailto:info@linkcore.xyz">info@linkcore.xyz</a>
           <br />
+          <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> · <a href="/security">Security</a>
+          <br />
           <a href="https://www.linkcore.xyz" target="_blank" rel="noreferrer">linkcore.xyz</a>
         </p>
       </section>

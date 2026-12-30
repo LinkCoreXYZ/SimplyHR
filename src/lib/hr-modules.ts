@@ -1,4 +1,4 @@
-export type HrFieldType = 'text' | 'textarea' | 'date' | 'time' | 'number' | 'select' | 'checkbox' | 'employee';
+export type HrFieldType = 'text' | 'textarea' | 'url' | 'date' | 'time' | 'number' | 'select' | 'checkbox' | 'employee';
 
 export type HrField = {
   key: string;
@@ -180,17 +180,18 @@ export const HR_MODULES: Record<string, HrModuleConfig> = {
     title: 'Documents & expiry',
     singular: 'document',
     eyebrow: 'Compliance',
-    description: 'Keep a register of contracts, IDs, certificates, and expiry dates.',
+    description: 'Keep a register of contracts, IDs, certificates, and expiry dates. Add a cloud drive link instead of uploading files.',
     icon: 'FileCheck2',
     fields: [
       { key: 'title', label: 'Document title', type: 'text', required: true, placeholder: 'Employment contract' },
       { key: 'employeeId', label: 'Employee', type: 'employee' },
       { key: 'docType', label: 'Document type', type: 'select', options: ['Contract', 'NID', 'Certificate', 'License', 'Visa', 'Policy', 'Other'], defaultValue: 'Contract' },
+      { key: 'driveUrl', label: 'Drive link', type: 'url', placeholder: 'https://drive.google.com/...', hint: 'Paste a Google Drive, OneDrive, or Dropbox link. The file stays in your own storage, so SimplyHR stays fast.' },
       { key: 'expiryDate', label: 'Expiry date', type: 'date', hint: 'Leave empty if it does not expire' },
       { key: 'notes', label: 'Notes', type: 'textarea', placeholder: 'Reference number or where the original is kept' },
     ],
-    columns: ['title', 'employeeId', 'docType', 'expiryDate'],
-    searchKeys: ['title', 'docType', 'notes'],
+    columns: ['title', 'employeeId', 'docType', 'driveUrl', 'expiryDate'],
+    searchKeys: ['title', 'docType', 'notes', 'driveUrl'],
   },
   trainings: {
     key: 'trainings',

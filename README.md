@@ -139,7 +139,7 @@ Plan learning sessions and keep a record of the trainer, date, status, attendees
 Track laptops, phones, and equipment. See what is in stock, in use, in repair, or retired, and who has each item. Staff see their assigned assets under **Workplace**.
 
 ### Documents and expiry
-Keep a register of contracts, IDs, certificates, licenses, visas, and policies with expiry dates. Staff see their own document records under **Workplace**.
+Keep a register of contracts, IDs, certificates, licenses, visas, and policies with expiry dates. Add a Google Drive, OneDrive, or Dropbox link instead of uploading a file, so your files stay in your own storage and SimplyHR stays fast. Staff see their own document records and links under **Workplace**.
 
 ### My profile
 Admins and staff can update their own name, contact details, and password.
@@ -164,6 +164,18 @@ Staff have a simple menu:
 3. Add **departments and employment types** to staff so reports are easier to read.
 4. Review the salary sheet each month and add bonus or deduction adjustments before downloading.
 5. Use **announcements** for policy changes so everyone sees the same information.
+
+---
+
+## Legal and trust
+
+SimplyHR includes clear legal pages for every visitor:
+
+- **Privacy Policy** — what data we collect, how we use it, and your rights.
+- **Terms of Service** — plan rules, acceptable use, and liability.
+- **Security & Data Handling** — access control, hosting, and drive-link guidance.
+
+You can open these pages from the sign-in page, the sign-up page, and the workspace sidebar.
 
 ---
 

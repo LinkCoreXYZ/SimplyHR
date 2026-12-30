@@ -138,6 +138,10 @@ export function AppShell({
         .avatar-menu .theme-menu-item { text-decoration: none; }
         .logo-mark-custom { object-fit: contain; background: #fff; border-radius: 13px; padding: 3px; }
         .brand-company { max-width: 175px; overflow: hidden; text-overflow: ellipsis; }
+        .side-legal { display: flex; flex-wrap: wrap; gap: 5px 8px; padding: 0 10px 8px; font-size: 11.5px; line-height: 1.4; }
+        .side-legal a { color: var(--side-muted, rgba(236, 241, 252, 0.62)); text-decoration: none; }
+        .side-legal a:hover { color: #fff; text-decoration: underline; }
+        .side-legal span { color: rgba(236, 241, 252, 0.35); }
       `}</style>
       <aside className="sidebar">
         <div className="side-decor side-decor-one" aria-hidden="true" />
@@ -164,6 +168,9 @@ export function AppShell({
           </nav>
 
           <div className="side-bottom">
+            <div className="side-legal" aria-label="Legal">
+              <Link href="/privacy">Privacy</Link><span>·</span><Link href="/terms">Terms</Link><span>·</span><Link href="/security">Security</Link>
+            </div>
             <InstallButton />
             <div className="side-user">
               <Avatar name={user.name} seed={user.id ?? user.email} src={user.image} size="sm" />

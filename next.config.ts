@@ -2,6 +2,9 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ['pg'],
+  async rewrites() {
+    return [{ source: '/logo-v2.svg', destination: '/api/logo' }];
+  },
   async headers() {
     return [
       {

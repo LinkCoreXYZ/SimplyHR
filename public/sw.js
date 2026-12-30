@@ -1,8 +1,8 @@
 /* SimplyHR service worker — app shell + offline fallback */
-const VERSION = 'simplyhr-v1';
+const VERSION = 'simplyhr-v2';
 const STATIC_CACHE = `${VERSION}-static`;
 const PAGE_CACHE = `${VERSION}-pages`;
-const CORE = ['/offline.html', '/manifest.webmanifest', '/logo.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CORE = ['/offline.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -52,7 +52,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Build files, images, and fonts: cache first, then network.
-  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/') || url.pathname === '/logo.svg') {
+  if (url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/icons/')) {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;
