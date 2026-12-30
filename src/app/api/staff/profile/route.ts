@@ -4,7 +4,7 @@ import { requireActiveStaffApi } from '@/lib/api-auth';
 import { setSessionCookie, type Session } from '@/lib/auth';
 import { query } from '@/lib/db';
 import { handleError, HttpError, readJson } from '@/lib/http';
-import { isValidDateStr } from '@/lib/dates';
+import { APP_TZ, isValidDateStr, todayInTz } from '@/lib/dates';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -93,14 +93,14 @@ function validateText(value: unknown, label: string, maxLength: number): string 
   return text;
 }
 
-function validateDateOfBirth(value: unknown): string | null | undefined {
+function validateDateOfBirth(value: unknown, timeZone = APP_TZ): string | null | undefined {
   if (value === undefined) return undefined;
   if (value === null || value === '') return null;
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     throw new HttpError('Choose a valid date of birth.', 400);
   }
   if (!isValidDateStr(value)) throw new HttpError('Choose a valid date of birth.', 400);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInTz(timeZone);
   if (value > today) throw new HttpError('Date of birth cannot be in the future.', 400);
   if (value < '1900-01-01') throw new HttpError('Choose a date of birth from 1900 or later.', 400);
   return value;
@@ -127,7 +127,7 @@ export async function GET() {
 
 export async function PATCH(request: Request) {
   try {
-    const { session, employee } = await requireActiveStaffApi();
+    const { session, employee, company } = await requireActiveStaffApi();
     const body = await readJson<Record<string, unknown>>(request);
 
     const rows = await query<ProfileDbRow>(
@@ -206,7 +206,7 @@ export async function PATCH(request: Request) {
     if (nextGender !== undefined) gender = nextGender;
 
     let dateOfBirth = existing.date_of_birth;
-    const nextDateOfBirth = validateDateOfBirth(body.dateOfBirth);
+    const nextDateOfBirth = validateDateOfBirth(body.dateOfBirth, company.timezone);
     if (nextDateOfBirth !== undefined) dateOfBirth = nextDateOfBirth;
 
     let passwordHash: string | null = null;
