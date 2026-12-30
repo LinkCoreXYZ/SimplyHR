@@ -7,7 +7,7 @@ export default function TermsPage() {
     <LegalPage title="Terms of Service" updated="30 December 2026">
       <h2>1. Agreement</h2>
       <p>
-        These terms govern your use of SimplyHR, an HR workspace operated by LinkCore. By creating an account or
+        These terms govern your use of SimplyHR, an HR workspace operated by LinkCore XYZ. By creating an account or
         using the service, you agree to these terms. If you use SimplyHR for a business, you confirm that you may
         accept these terms for that business.
       </p>
@@ -23,7 +23,7 @@ export default function TermsPage() {
       <h2>3. Free plan and Premium</h2>
       <p>
         The free plan includes up to 15 staff members and one office location. Premium is a one-time donation of
-        BDT 3,500 and stays active for 365 days after the LinkCore team verifies the donation. Premium removes the
+        BDT 3,500 and stays active for 365 days after the LinkCore XYZ team verifies the donation. Premium removes the
         employee limit and allows multiple office locations. Premium does not renew automatically. If it ends, the
         workspace returns to the free plan, and existing data stays available.
       </p>
@@ -39,7 +39,7 @@ export default function TermsPage() {
 
       <h2>5. Business data and documents</h2>
       <p>
-        Your business keeps ownership of the data it adds. You give LinkCore permission to host and process that
+        Your business keeps ownership of the data it adds. You give LinkCore XYZ permission to host and process that
         data only to provide and support SimplyHR. You are responsible for the accuracy, lawfulness, and sharing
         permissions of your data. When you add a cloud drive link, the file stays in your own storage account. We
         do not control that file or its availability.
@@ -67,7 +67,7 @@ export default function TermsPage() {
 
       <h2>9. Limitation of liability</h2>
       <p>
-        To the extent the law allows, LinkCore is not liable for indirect or consequential loss, loss of profit, or
+        To the extent the law allows, LinkCore XYZ is not liable for indirect or consequential loss, loss of profit, or
         loss of data caused by your use of the service. Our total liability for any claim is limited to the amount
         you paid us in the 12 months before the claim. Nothing in these terms limits rights that cannot be limited
         by law.
