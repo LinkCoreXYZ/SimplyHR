@@ -52,7 +52,7 @@ const PREMIUM_PLAN = [
   'Unlimited staff members',
   'Multiple office locations',
   'Same private workspace and features',
-  'Manual review by the LinkCore team',
+  'Manual review by the LinkCore XYZ team',
 ];
 
 export function HomeSections() {
@@ -208,7 +208,7 @@ export function HomeSections() {
           </nav>
           <p className="landing-footer-note">
             © {new Date().getFullYear()} SimplyHR by{' '}
-            <a href="https://www.linkcore.xyz" target="_blank" rel="noreferrer">LinkCore</a>. Support:{' '}
+            <a href="https://www.linkcore.xyz" target="_blank" rel="noreferrer">LinkCore XYZ</a>. Support:{' '}
             <a href="mailto:info@linkcore.xyz">info@linkcore.xyz</a>
           </p>
         </div>
