@@ -58,11 +58,6 @@ export default async function SignupPage() {
           <h2>Create your business account</h2>
           <SignupForm />
         </div>
-        <p className="login-copyright">
-          Support: <a href="mailto:info@linkcore.xyz" style={{ color: 'var(--blue-dark)', fontWeight: 700, textDecoration: 'none' }}>info@linkcore.xyz</a>
-          <br />
-          <a href="/privacy" style={{ color: 'var(--blue-dark)', fontWeight: 700, textDecoration: 'none' }}>Privacy Policy</a> · <a href="/terms" style={{ color: 'var(--blue-dark)', fontWeight: 700, textDecoration: 'none' }}>Terms of Service</a> · <a href="/security" style={{ color: 'var(--blue-dark)', fontWeight: 700, textDecoration: 'none' }}>Security</a>
-        </p>
       </section>
     </main>
   );
