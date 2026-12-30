@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { LegalPage } from '@/components/LegalPage';
 
 export const metadata: Metadata = { title: 'Terms of Service' };
-
 export default function TermsPage() {
   return (
     <LegalPage title="Terms of Service" updated="30 December 2026">
@@ -23,7 +22,7 @@ export default function TermsPage() {
 
       <h2>3. Free plan and Premium</h2>
       <p>
-        The free plan includes up to 15 employees and one office location. Premium is a one-time donation of
+        The free plan includes up to 15 staff members and one office location. Premium is a one-time donation of
         BDT 3,500 and stays active for 365 days after the LinkCore team verifies the donation. Premium removes the
         employee limit and allows multiple office locations. Premium does not renew automatically. If it ends, the
         workspace returns to the free plan, and existing data stays available.

@@ -132,7 +132,7 @@ export function SignupForm() {
 
       <div className="login-help">
         <Building2 size={15} />
-        <span>Free plan: up to 15 employees, all HR tools, and your company logo. No card needed.</span>
+        <span>Free plan: up to 15 staff members, all HR tools, and your company logo. No card needed.</span>
       </div>
 
       <p style={{ margin: '2px 0 0', textAlign: 'center', color: 'var(--muted)', fontSize: 12.5, lineHeight: 1.6 }}>
