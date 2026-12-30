@@ -320,7 +320,7 @@ export function OverviewClient() {
             <strong className="snapshot-amount">{money(data.payroll.totalNet)}</strong>
             <p className="snapshot-note">
               Estimated net pay for {data.payroll.employeeCount}{' '}
-              {data.payroll.employeeCount === 1 ? 'person' : 'people'} · {data.payroll.totalWorkingDays} weekdays
+              {data.payroll.employeeCount === 1 ? 'person' : 'people'} · {data.payroll.totalWorkingDays} working days
             </p>
             <div className="snapshot-split">
               <div>
