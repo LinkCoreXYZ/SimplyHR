@@ -32,7 +32,7 @@ const SETUP_ROWS = [
 ] as const;
 
 const RULES = [
-  ['Time zone and currency that fit your business', 'Choose both in company settings. Dates, attendance and salary sheets follow your choice.'],
+  ['Settings that fit your business', 'Choose your time zone, currency, work schedule and access roles. Dates, attendance and salary sheets follow your choice.'],
   ['A work schedule you control', 'Pick working days, shift hours, breaks, late grace and overtime rate. Weekends and holidays are respected.'],
   ['Clear roles for owners, admins and staff', 'Admins run their own workspace. Staff see only their own attendance, leave and profile.'],
   ['Mobile-first for the whole team', 'No app store needed. Add SimplyHR to a phone home screen and clock in with one tap.'],
@@ -82,7 +82,7 @@ export function HomeSections() {
           <div>
             <div className="landing-heading" style={{ marginBottom: 0 }}>
               <p className="landing-eyebrow">Built around your business</p>
-              <h2>Your rules. Your calendar. Your currency.</h2>
+              <h2>Your rules. Your calendar. Your team.</h2>
               <p>
                 Every business works differently. Set up SimplyHR once to match how your team really works, and let
                 the app handle the rest.
