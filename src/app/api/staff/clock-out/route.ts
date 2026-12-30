@@ -9,8 +9,8 @@ export const dynamic = 'force-dynamic';
 
 export async function POST() {
   try {
-    const { employee } = await requireActiveStaffApi();
-    const today = todayInTz();
+    const { employee, company } = await requireActiveStaffApi();
+    const today = todayInTz(company.timezone || 'UTC');
 
     await withTransaction(async (client) => {
       const open = await client.query<{ id: number }>(

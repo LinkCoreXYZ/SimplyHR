@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireAdminContext } from '@/lib/api-auth';
 import { query } from '@/lib/db';
-import { APP_TZ } from '@/lib/dates';
 import { handleError, HttpError } from '@/lib/http';
 import { mapLeaveRow, type LeaveDbRow } from '@/lib/leave';
 
@@ -45,7 +44,8 @@ export async function GET(request: Request) {
     return NextResponse.json({
       requests: rows.map((row) => mapLeaveRow(row, context.company.workDays)),
       counts,
-      timezone: APP_TZ,
+      timezone: context.company.timezone,
+      currency: context.company.currency,
     });
   } catch (error) {
     return handleError(error);

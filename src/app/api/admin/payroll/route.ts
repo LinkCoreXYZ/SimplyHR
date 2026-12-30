@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { requireAdminApi } from '@/lib/api-auth';
+import { requireAdminContext } from '@/lib/api-auth';
 import { isValidMonthStr, monthOf, todayInTz } from '@/lib/dates';
 import { handleError, HttpError, readJson } from '@/lib/http';
 import { computePayroll, savePayroll, type PayrollOverride } from '@/lib/payroll';
@@ -11,9 +11,9 @@ type SaveBody = { month?: unknown; rows?: unknown };
 
 export async function GET(request: Request) {
   try {
-    const session = await requireAdminApi();
+    const { session, context } = await requireAdminContext();
     const url = new URL(request.url);
-    const month = url.searchParams.get('month') || monthOf(todayInTz());
+    const month = url.searchParams.get('month') || monthOf(todayInTz(context.company.timezone));
     if (!isValidMonthStr(month)) throw new HttpError('Choose a valid month.', 400);
     const result = await computePayroll(session.companyId, month);
     return NextResponse.json(result);
@@ -24,7 +24,7 @@ export async function GET(request: Request) {
 
 export async function PUT(request: Request) {
   try {
-    const session = await requireAdminApi();
+    const { session } = await requireAdminContext();
     const body = await readJson<SaveBody>(request);
     if (!isValidMonthStr(body.month)) throw new HttpError('Choose a valid month.', 400);
     if (!Array.isArray(body.rows)) throw new HttpError('The salary sheet data is missing.', 400);
