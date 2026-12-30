@@ -115,8 +115,8 @@ export function HomeSections() {
         <div className="landing-wrap">
           <div className="landing-heading center">
             <p className="landing-eyebrow">Simple pricing</p>
-            <h2>Start free. Upgrade only when your team grows.</h2>
-            <p>Every core feature is included from day one. Premium is a one-time donation, not a subscription.</p>
+            <h2>Start free. Unlock premium with a donation.</h2>
+            <p>Every core feature is included from day one. Premium is unlocked by donation, not by purchase.</p>
           </div>
           <div className="landing-price-grid">
             <article className="landing-price">
@@ -133,12 +133,12 @@ export function HomeSections() {
             <article className="landing-price featured">
               <div className="landing-price-name">Premium <span className="landing-price-tag">For growing teams</span></div>
               <p className="landing-price-amount">BDT 3,500</p>
-              <p className="landing-price-note">One-time donation. Premium stays active for 365 days, with no automatic renewal.</p>
+              <p className="landing-price-note">Donate BDT 3,500 or more to unlock premium for 365 days. No automatic renewal.</p>
               <ul>
                 {PREMIUM_PLAN.map((item) => <li key={item}><Check size={16} /> {item}</li>)}
               </ul>
               <Link className="landing-btn landing-btn-primary" href="/signup">
-                Get started free <ArrowRight size={16} />
+                Donate to unlock <ArrowRight size={16} />
               </Link>
             </article>
           </div>
@@ -204,6 +204,7 @@ export function HomeSections() {
             <Link href="/privacy">Privacy Policy</Link>
             <Link href="/terms">Terms of Service</Link>
             <Link href="/security">Security</Link>
+            <a href="https://github.com/LinkCoreXYZ/SimplyHR" target="_blank" rel="noreferrer">Source code</a>
             <Link href="/login">Sign in</Link>
           </nav>
           <p className="landing-footer-note">
