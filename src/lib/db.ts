@@ -20,6 +20,8 @@ CREATE TABLE IF NOT EXISTS companies (
   late_grace_minutes INTEGER NOT NULL DEFAULT 10,
   overtime_enabled BOOLEAN NOT NULL DEFAULT TRUE,
   overtime_multiplier NUMERIC(5,2) NOT NULL DEFAULT 1.50,
+  timezone TEXT NOT NULL DEFAULT 'Asia/Dhaka',
+  currency TEXT NOT NULL DEFAULT 'BDT',
   premium_until TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -102,6 +104,9 @@ CREATE TABLE IF NOT EXISTS locations (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS locations_company_idx ON locations (company_id, is_default DESC, id ASC);
+
+ALTER TABLE companies ADD COLUMN IF NOT EXISTS timezone TEXT NOT NULL DEFAULT 'Asia/Dhaka';
+ALTER TABLE companies ADD COLUMN IF NOT EXISTS currency TEXT NOT NULL DEFAULT 'BDT';
 
 ALTER TABLE employees ADD COLUMN IF NOT EXISTS location_id INTEGER REFERENCES locations(id) ON DELETE SET NULL;
 
