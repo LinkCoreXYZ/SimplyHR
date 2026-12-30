@@ -245,7 +245,7 @@ export function AttendanceClient() {
           </section>
 
           <p className="time-note">
-            “Absent” is marked for past weekdays with no clock-in and no approved leave. Break time does not reduce
+            “Absent” is marked for past working days with no clock-in and no approved leave. Break time does not reduce
             worked hours.
           </p>
         </>
