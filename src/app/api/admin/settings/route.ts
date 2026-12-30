@@ -12,6 +12,7 @@ import {
 } from '@/lib/company';
 import { query } from '@/lib/db';
 import { handleError, HttpError, readJson } from '@/lib/http';
+import { isValidCurrency, isValidTimezone } from '@/lib/preferences';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -111,6 +112,22 @@ export async function PATCH(request: Request) {
       overtimeMultiplier = Math.round((value + Number.EPSILON) * 100) / 100;
     }
 
+    let timezone = current.timezone;
+    if (body.timezone !== undefined) {
+      if (typeof body.timezone !== 'string' || !isValidTimezone(body.timezone)) {
+        throw new HttpError('Choose a valid time zone.', 400);
+      }
+      timezone = body.timezone.trim();
+    }
+
+    let currency = current.currency;
+    if (body.currency !== undefined) {
+      if (typeof body.currency !== 'string' || !isValidCurrency(body.currency)) {
+        throw new HttpError('Choose a valid 3-letter currency code.', 400);
+      }
+      currency = body.currency.trim().toUpperCase();
+    }
+
     if (scheduledHours({ shiftStart, shiftEnd, breakMinutes }) < 0.5) {
       throw new HttpError('The shift must leave at least 30 minutes of work time after breaks.', 400);
     }
@@ -119,9 +136,22 @@ export async function PATCH(request: Request) {
       `UPDATE companies
        SET name = $2, logo = $3, work_days = $4::int[], shift_start = $5, shift_end = $6,
            break_minutes = $7, late_grace_minutes = $8, overtime_enabled = $9,
-           overtime_multiplier = $10, updated_at = NOW()
+           overtime_multiplier = $10, timezone = $11, currency = $12, updated_at = NOW()
        WHERE id = $1`,
-      [session.companyId, name, logo, workDays, shiftStart, shiftEnd, breakMinutes, lateGraceMinutes, overtimeEnabled, overtimeMultiplier]
+      [
+        session.companyId,
+        name,
+        logo,
+        workDays,
+        shiftStart,
+        shiftEnd,
+        breakMinutes,
+        lateGraceMinutes,
+        overtimeEnabled,
+        overtimeMultiplier,
+        timezone,
+        currency,
+      ]
     );
 
     return NextResponse.json({ ok: true, message: 'Company settings were saved.' });

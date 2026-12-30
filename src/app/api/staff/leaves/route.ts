@@ -33,8 +33,8 @@ export async function GET() {
         rejected: leaves.filter((leave) => leave.status === 'rejected').length,
       },
       leaveTypes: LEAVE_TYPES,
-      today: todayInTz(),
-      timezone: process.env.APP_TIMEZONE?.trim() || 'Asia/Dhaka',
+      today: todayInTz(company.timezone || 'UTC'),
+      timezone: company.timezone || 'UTC',
     });
   } catch (error) {
     return handleError(error);
@@ -45,7 +45,7 @@ export async function POST(request: Request) {
   try {
     const { employee, company } = await requireActiveStaffApi();
     const body = await readJson<LeaveBody>(request);
-    const today = todayInTz();
+    const today = todayInTz(company.timezone || 'UTC');
 
     if (!isLeaveType(body.leaveType)) throw new HttpError('Choose a leave type.', 400);
     const startDate = typeof body.startDate === 'string' ? body.startDate : '';
