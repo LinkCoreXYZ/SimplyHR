@@ -81,7 +81,7 @@ You can also add more admins under **Admins**. Each admin has their own login an
 ## What you can do
 
 ### Overview
-See today’s attendance at a glance: who is working, who is on break, who is on leave, and who hasn’t clocked in. See open leave requests, recent activity, and quick links to common tasks.
+See today’s attendance at a glance: who is working, who is on break, who is on leave, and who has not clocked in. See open leave requests, recent activity, and quick links to common tasks.
 
 ### Locations and offices
 Add each office, branch, or shop with its name, address, and phone number. The free plan includes one office. Premium businesses can add as many offices as they need. The head office is the main location and cannot be deleted; rename it to match your main office.
@@ -99,7 +99,7 @@ Add and manage employees. Update their details, salary, department, employment t
 ### Leave requests
 - Staff request leave with dates and a reason.
 - Admins approve or reject each request.
--  Approved leave appears in attendance and payroll.
+- Approved leave appears in attendance and payroll.
 - Choose whether approved leave is paid or unpaid.
 
 ### Salary sheet (payroll)
@@ -183,6 +183,6 @@ You can open these pages from the sign-in page, the sign-up page, and the worksp
 
 SimplyHR is made by LinkCore.
 
--  Email: **info@linkcore.xyz**
--  Website: [linkcore.xyz](https://www.linkcore.xyz)
--  Donations: [linkcore.xyz/make-a-donation](https://www.linkcore.xyz/make-a-donation)
+- Email: **info@linkcore.xyz**
+- Website: [linkcore.xyz](https://www.linkcore.xyz)
+- Donations: [linkcore.xyz/make-a-donation](https://www.linkcore.xyz/make-a-donation)
