@@ -29,6 +29,7 @@ type Profile = {
   emergencyContactName: string;
   emergencyContactNumber: string;
   nidNumber: string;
+  passportNumber: string;
   gender: string;
   dateOfBirth: string;
   monthlySalary: number;
@@ -55,6 +56,7 @@ type FormState = {
   emergencyContactName: string;
   emergencyContactNumber: string;
   nidNumber: string;
+  passportNumber: string;
   gender: string;
   dateOfBirth: string;
   password: string;
@@ -74,6 +76,7 @@ const EMPTY_FORM: FormState = {
   emergencyContactName: '',
   emergencyContactNumber: '',
   nidNumber: '',
+  passportNumber: '',
   gender: '',
   dateOfBirth: '',
   password: '',
@@ -109,6 +112,7 @@ export function ProfileClient() {
         emergencyContactName: next.profile.emergencyContactName,
         emergencyContactNumber: next.profile.emergencyContactNumber,
         nidNumber: next.profile.nidNumber,
+        passportNumber: next.profile.passportNumber,
         gender: next.profile.gender,
         dateOfBirth: next.profile.dateOfBirth,
         password: '',
@@ -181,6 +185,7 @@ export function ProfileClient() {
           emergencyContactName: form.emergencyContactName,
           emergencyContactNumber: form.emergencyContactNumber,
           nidNumber: form.nidNumber,
+          passportNumber: form.passportNumber,
           gender: form.gender,
           dateOfBirth: form.dateOfBirth,
           password: form.password || undefined,
@@ -400,12 +405,21 @@ export function ProfileClient() {
         </div>
 
         <div className="field">
-          <label htmlFor="profile-nid">NID card number</label>
+          <label htmlFor="profile-gov-id">Government ID number</label>
           <input
-            id="profile-nid"
+            id="profile-gov-id"
             type="text"
             value={form.nidNumber}
             onChange={(event) => updateField('nidNumber', event.target.value)}
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="profile-passport">Passport number</label>
+          <input
+            id="profile-passport"
+            type="text"
+            value={form.passportNumber}
+            onChange={(event) => updateField('passportNumber', event.target.value)}
           />
         </div>
 

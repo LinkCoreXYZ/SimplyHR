@@ -47,6 +47,7 @@ type Employee = {
   emergencyContactName: string;
   emergencyContactNumber: string;
   nidNumber: string;
+  passportNumber: string;
   gender: string;
   dateOfBirth: string;
   monthlySalary: number;
@@ -77,6 +78,7 @@ type StaffForm = {
   emergencyContactName: string;
   emergencyContactNumber: string;
   nidNumber: string;
+  passportNumber: string;
   gender: string;
   dateOfBirth: string;
   monthlySalary: string;
@@ -100,6 +102,7 @@ const EMPTY_FORM: StaffForm = {
   emergencyContactName: '',
   emergencyContactNumber: '',
   nidNumber: '',
+  passportNumber: '',
   gender: '',
   dateOfBirth: '',
   monthlySalary: '',
@@ -201,6 +204,7 @@ export function StaffClient() {
       emergencyContactName: employee.emergencyContactName,
       emergencyContactNumber: employee.emergencyContactNumber,
       nidNumber: employee.nidNumber,
+      passportNumber: employee.passportNumber,
       gender: employee.gender,
       dateOfBirth: employee.dateOfBirth,
       monthlySalary: String(employee.monthlySalary),
@@ -276,6 +280,7 @@ export function StaffClient() {
           emergencyContactName: form.emergencyContactName,
           emergencyContactNumber: form.emergencyContactNumber,
           nidNumber: form.nidNumber,
+          passportNumber: form.passportNumber,
           gender: form.gender,
           dateOfBirth: form.dateOfBirth,
           monthlySalary: Number(form.monthlySalary),
@@ -307,6 +312,7 @@ export function StaffClient() {
             emergencyContactName: form.emergencyContactName,
             emergencyContactNumber: form.emergencyContactNumber,
             nidNumber: form.nidNumber,
+            passportNumber: form.passportNumber,
             gender: form.gender,
             dateOfBirth: form.dateOfBirth,
             monthlySalary: Number(form.monthlySalary),
@@ -737,12 +743,21 @@ export function StaffClient() {
           </div>
 
           <div className="field">
-            <label htmlFor="staff-nid">NID card number</label>
+            <label htmlFor="staff-gov-id">Government ID number</label>
             <input
-              id="staff-nid"
+              id="staff-gov-id"
               type="text"
               value={form.nidNumber}
               onChange={(event) => updateField('nidNumber', event.target.value)}
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="staff-passport">Passport number</label>
+            <input
+              id="staff-passport"
+              type="text"
+              value={form.passportNumber}
+              onChange={(event) => updateField('passportNumber', event.target.value)}
             />
           </div>
 
