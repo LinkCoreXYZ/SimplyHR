@@ -59,7 +59,7 @@ export function LegalPage({
           <Link href="/login">Sign in</Link>
         </nav>
         <p className="legal-footer">
-          SimplyHR by LinkCore · <a href="mailto:info@linkcore.xyz">info@linkcore.xyz</a> ·{' '}
+          SimplyHR by LinkCore XYZ · <a href="mailto:info@linkcore.xyz">info@linkcore.xyz</a> ·{' '}
           <a href="https://www.linkcore.xyz" target="_blank" rel="noreferrer">linkcore.xyz</a>
         </p>
       </main>
