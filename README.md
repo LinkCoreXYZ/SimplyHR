@@ -16,6 +16,7 @@ SimplyHR is made for small and growing companies that want proper HR tools witho
 
 ### Free plan
 - Up to **15 employees**, free forever.
+- **One office location** included. A business with multiple locations or offices needs Premium.
 - All HR tools and features are included.
 - Add your company name and logo.
 - No card needed to start.
@@ -23,6 +24,7 @@ SimplyHR is made for small and growing companies that want proper HR tools witho
 ### Premium
 - **BDT 3,500** for **one year** (365 days).
 - Unlimited employees.
+- Multiple office locations (branches, shops, or sites).
 - All features stay the same.
 
 Premium is a donation to LinkCore. It does not renew automatically.
@@ -30,13 +32,13 @@ Premium is a donation to LinkCore. It does not renew automatically.
 ### How to get Premium
 
 1. Create your free SimplyHR account and add your team.
-2. When you need more than 15 employees, go to **Company settings → Plan & Premium**.
+2. When you need more than 15 employees or more than one office location, go to **Company settings → Plan & Premium**.
 3. Donate **BDT 3,500** at [linkcore.xyz/make-a-donation](https://www.linkcore.xyz/make-a-donation).
 4. Keep your donation receipt or transaction ID.
 5. In SimplyHR, press **“I donated — request Premium”** and add your receipt number if you have it.
 6. The LinkCore team checks the donation and enables Premium for 365 days. The new expiry date appears on the same page.
 
-If Premium ends, your business returns to the free plan. Your data stays safe. If you have more than 15 employees, all features keep working, but you cannot add new employees until Premium is active again.
+If Premium ends, your business returns to the free plan. Your data stays safe. Existing offices and employees keep working, but you cannot add employees past 15 or add new offices until Premium is active again.
 
 Questions about billing: **info@linkcore.xyz**
 
@@ -80,6 +82,9 @@ You can also add more admins under **Admins**. Each admin has their own login an
 
 ### Overview
 See today’s attendance at a glance: who is working, who is on break, who is on leave, and who has not clocked in. See open leave requests, recent activity, and quick links to common tasks.
+
+### Locations and offices
+Add each office, branch, or shop with its name, address, and phone number. The free plan includes one office. Premium businesses can add as many offices as they need. The head office is the main location and cannot be deleted; rename it to match your main office.
 
 ### Staff
 Add and manage employees. Update their details, salary, department, employment type, and active status. Deactivate staff who leave so they can no longer sign in.

@@ -3,6 +3,7 @@ import { HttpError } from '@/lib/http';
 import { DEFAULT_WORK_DAYS, DAY_LABELS, normalizeWorkDays, scheduledHours } from '@/lib/work';
 
 export const FREE_EMPLOYEE_LIMIT = 15;
+export const FREE_LOCATION_LIMIT = 1;
 export const DONATION_AMOUNT_BDT = 3500;
 export const PREMIUM_DAYS = 365;
 export const DONATION_URL = 'https://www.linkcore.xyz/make-a-donation';
@@ -139,6 +140,24 @@ export async function getCompanyContext(companyId: number): Promise<CompanyConte
     employeeCount: Number(countRows[0]?.count || 0),
     employeeLimit: premium.active ? null : FREE_EMPLOYEE_LIMIT,
   };
+}
+
+export async function assertCanAddLocation(companyId: number): Promise<void> {
+  const row = await getCompanyRow(companyId);
+  if (!row) throw new HttpError('That company was not found.', 404);
+  if (premiumState(row).active) return;
+  const rows = await query<{ count: number }>(
+    'SELECT COUNT(*)::int AS count FROM locations WHERE company_id = $1',
+    [companyId]
+  );
+  if (Number(rows[0]?.count || 0) >= FREE_LOCATION_LIMIT) {
+    throw new HttpError(
+      `The free plan includes one office location. To add more offices, donate BDT ${DONATION_AMOUNT_BDT.toLocaleString(
+        'en-US'
+      )} at linkcore.xyz/make-a-donation, then request Premium in Company settings.`,
+      403
+    );
+  }
 }
 
 export async function assertCanAddEmployee(companyId: number): Promise<void> {

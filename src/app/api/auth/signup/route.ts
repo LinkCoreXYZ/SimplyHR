@@ -42,6 +42,10 @@ export async function POST(request: Request) {
         );
         const id = company.rows[0].id;
         await client.query(
+          `INSERT INTO locations (company_id, name, is_default) VALUES ($1, 'Head office', TRUE)`,
+          [id]
+        );
+        await client.query(
           `INSERT INTO admins (company_id, email, name, password_hash, is_owner)
            VALUES ($1, $2, $3, $4, TRUE)`,
           [id, email, name, passwordHash]

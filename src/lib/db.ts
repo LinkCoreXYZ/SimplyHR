@@ -91,6 +91,28 @@ CREATE TABLE IF NOT EXISTS employees (
 );
 CREATE INDEX IF NOT EXISTS employees_company_idx ON employees (company_id, active);
 
+CREATE TABLE IF NOT EXISTS locations (
+  id SERIAL PRIMARY KEY,
+  company_id INTEGER NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  address TEXT NOT NULL DEFAULT '',
+  phone TEXT NOT NULL DEFAULT '',
+  is_default BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS locations_company_idx ON locations (company_id, is_default DESC, id ASC);
+
+ALTER TABLE employees ADD COLUMN IF NOT EXISTS location_id INTEGER REFERENCES locations(id) ON DELETE SET NULL;
+
+INSERT INTO locations (company_id, name, is_default)
+SELECT c.id, 'Head office', TRUE FROM companies c
+WHERE NOT EXISTS (SELECT 1 FROM locations l WHERE l.company_id = c.id);
+
+UPDATE employees e SET location_id = l.id
+FROM locations l
+WHERE e.company_id = l.company_id AND e.location_id IS NULL AND l.is_default = TRUE;
+
 CREATE TABLE IF NOT EXISTS attendance (
   id SERIAL PRIMARY KEY,
   company_id INTEGER NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
