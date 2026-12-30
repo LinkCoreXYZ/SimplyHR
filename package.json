@@ -1,0 +1,33 @@
+{
+  "name": "simplyhr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SimplyHR — a complete HR workspace for growing teams: people, attendance, leave, payroll, hiring, onboarding, performance, and company settings.",
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/generate-icons.mjs",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource-variable/outfit": "^6.0.0",
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.96.0",
+    "next": "15.5.31",
+    "pg": "^8.23.1",
+    "react": "19.1.10",
+    "react-dom": "19.1.10"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  }
+}
