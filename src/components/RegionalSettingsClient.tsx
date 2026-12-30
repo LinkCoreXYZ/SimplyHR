@@ -135,7 +135,7 @@ export function RegionalSettingsClient() {
   const dirty = timezone !== savedTimezone || currency !== savedCurrency;
 
   return (
-    <div className="page" style={{ paddingTop: 0 }}>
+    <div style={{ marginTop: 20 }}>
       <style>{`
         .regional-card { max-width: 980px; }
         .regional-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
