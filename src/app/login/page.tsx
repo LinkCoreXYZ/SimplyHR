@@ -53,8 +53,8 @@ export default async function LoginPage() {
             <li>
               <span className="feature-icon"><UsersRound size={19} /></span>
               <div>
-                <strong>Start free with up to 15 employees</strong>
-                <span>Add your team, set working hours, weekends, holidays, and overtime rates.</span>
+                <strong>Start free with up to 15 staff members</strong>
+                <span>Add your team, then set working hours, holidays, overtime, time zone, and currency.</span>
               </div>
             </li>
             <li>

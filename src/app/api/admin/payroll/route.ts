@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server';
 import { requireAdminContext } from '@/lib/api-auth';
 import { isValidMonthStr, monthOf, todayInTz } from '@/lib/dates';
 import { handleError, HttpError, readJson } from '@/lib/http';
-import { computePayroll, savePayroll, type PayrollOverride } from '@/lib/payroll';
+import { computePayroll } from '@/lib/payroll';
+import { savePayroll, type PayrollOverride } from '@/lib/payroll-save';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
