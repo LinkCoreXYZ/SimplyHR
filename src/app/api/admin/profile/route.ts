@@ -167,7 +167,7 @@ export async function PATCH(request: Request) {
       `INSERT INTO admin_profiles (email, company_id, name, phone, profile_picture, marital_status, education,
          father_name, mother_name, present_address, permanent_address, blood_group, emergency_contact_name,
          emergency_contact_number, nid_number, passport_number, gender, date_of_birth, password_hash, updated_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17::date,$18,NOW())
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18::date,$19,NOW())
        ON CONFLICT (email) DO UPDATE SET
          company_id = EXCLUDED.company_id, name = EXCLUDED.name, phone = EXCLUDED.phone,
          profile_picture = EXCLUDED.profile_picture, marital_status = EXCLUDED.marital_status,
