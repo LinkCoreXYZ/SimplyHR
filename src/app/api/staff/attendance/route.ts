@@ -19,7 +19,9 @@ export async function GET(request: Request) {
   try {
     const { employee, company } = await requireActiveStaffApi();
     const url = new URL(request.url);
-    const currentMonth = monthOf(todayInTz());
+    const timezone = company.timezone || 'UTC';
+    const today = todayInTz(timezone);
+    const currentMonth = monthOf(today);
     const month = url.searchParams.get('month') || currentMonth;
 
     if (!isValidMonthStr(month)) throw new HttpError('Choose a valid month.', 400);
@@ -49,8 +51,8 @@ export async function GET(request: Request) {
       month,
       monthLabel: formatMonthLabel(month),
       currentMonth,
-      timezone: process.env.APP_TIMEZONE?.trim() || 'Asia/Dhaka',
-      today: todayInTz(),
+      timezone,
+      today,
       rows,
       summary: {
         presentDays: rows.length,

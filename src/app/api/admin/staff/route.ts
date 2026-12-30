@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { NextResponse } from 'next/server';
-import { requireAdminApi, requireAdminContext } from '@/lib/api-auth';
+import { requireAdminContext } from '@/lib/api-auth';
 import { assertCanAddEmployee } from '@/lib/company';
 import { query } from '@/lib/db';
 import { todayInTz } from '@/lib/dates';
@@ -36,7 +36,9 @@ export async function GET() {
     const employees = rows.map(mapEmployee);
     return NextResponse.json({
       employees,
-      today: todayInTz(),
+      today: todayInTz(context.company.timezone),
+      timezone: context.company.timezone,
+      currency: context.company.currency,
       summary: {
         total: employees.length,
         active: employees.filter((item) => item.active).length,
@@ -57,13 +59,14 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
-    const session = await requireAdminApi();
+    const { session, context } = await requireAdminContext();
     const companyId = session.companyId;
+    const company = context.company;
     const body = await readJson<Record<string, unknown>>(request);
 
     await assertCanAddEmployee(companyId);
 
-    const today = todayInTz();
+    const today = todayInTz(company.timezone);
     const name = validateName(body.name);
     const email = validateLogin(body.email);
     const password = validatePassword(body.password, true) as string;
@@ -89,9 +92,9 @@ export async function POST(request: Request) {
       bloodGroup: validateChoice(body.bloodGroup, BLOOD_GROUP_OPTIONS),
       emergencyContactName: validateText(body.emergencyContactName, 'the emergency contact name', 80),
       emergencyContactNumber: validateText(body.emergencyContactNumber, 'the emergency contact number', 40),
-      nidNumber: validateText(body.nidNumber, 'the NID number', 40),
+      nidNumber: validateText(body.nidNumber, 'the ID number', 40),
       gender: validateChoice(body.gender, GENDER_OPTIONS),
-      dateOfBirth: validateDateOfBirth(body.dateOfBirth),
+      dateOfBirth: validateDateOfBirth(body.dateOfBirth, company.timezone),
       monthlySalary: validateSalary(body.monthlySalary),
       joinedAt: validateJoinedAt(body.joinedAt, today),
     };

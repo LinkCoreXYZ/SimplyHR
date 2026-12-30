@@ -10,9 +10,10 @@ export const dynamic = 'force-dynamic';
 
 export async function POST() {
   try {
-    const { employee } = await requireActiveStaffApi();
-    const today = todayInTz();
-    await closeStaleAttendance(employee.companyId, employee.id, today);
+    const { employee, company } = await requireActiveStaffApi();
+    const timezone = company.timezone || 'UTC';
+    const today = todayInTz(timezone);
+    await closeStaleAttendance(employee.companyId, employee.id, today, timezone);
 
     const existing = await query<{ id: number; clock_out: string | null }>(
       `SELECT id, clock_out FROM attendance WHERE company_id = $1 AND employee_id = $2 AND work_date = $3::date`,
