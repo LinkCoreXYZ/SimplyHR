@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { requireAdminContext } from '@/lib/api-auth';
 import { adminAttendanceForDate } from '@/lib/attendance-server';
 import { query } from '@/lib/db';
-import { APP_TZ, formatMonthLabel, monthOf, todayInTz } from '@/lib/dates';
+import { formatMonthLabel, monthOf, todayInTz } from '@/lib/dates';
 import { handleError } from '@/lib/http';
 import { mapLeaveRow, type LeaveDbRow } from '@/lib/leave';
 import { computePayroll } from '@/lib/payroll';
@@ -14,10 +14,10 @@ export async function GET() {
   try {
     const { session, context } = await requireAdminContext();
     const companyId = session.companyId;
-    const today = todayInTz();
+    const company = context.company;
+    const today = todayInTz(company.timezone);
     const month = monthOf(today);
     const nowMs = Date.now();
-    const company = context.company;
 
     const [{ rows }, pendingRows, pendingCountRows, payroll] = await Promise.all([
       adminAttendanceForDate(companyId, today, today, {
@@ -25,6 +25,7 @@ export async function GET() {
         shiftStart: company.shiftStart,
         lateGraceMinutes: company.lateGraceMinutes,
         nowMs,
+        timezone: company.timezone,
       }),
       query<LeaveDbRow>(
         `SELECT l.id, l.employee_id, e.name AS employee_name, e.email AS employee_email,
@@ -54,7 +55,8 @@ export async function GET() {
       adminName: session.name,
       companyName: company.name,
       today,
-      timezone: APP_TZ,
+      timezone: company.timezone,
+      currency: company.currency,
       now: new Date().toISOString(),
       stats,
       team,

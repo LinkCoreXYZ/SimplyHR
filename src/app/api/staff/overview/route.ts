@@ -6,7 +6,7 @@ import {
   closeStaleAttendance,
 } from '@/lib/attendance-server';
 import { query } from '@/lib/db';
-import { APP_TZ, endOfMonth, formatMonthLabel, monthOf, startOfMonth, todayInTz } from '@/lib/dates';
+import { endOfMonth, formatMonthLabel, monthOf, startOfMonth, todayInTz } from '@/lib/dates';
 import { handleError } from '@/lib/http';
 import { mapLeaveRow, type LeaveDbRow } from '@/lib/leave';
 
@@ -16,9 +16,10 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   try {
     const { employee, company } = await requireActiveStaffApi();
-    const today = todayInTz();
+    const timezone = company.timezone || 'UTC';
+    const today = todayInTz(timezone);
     const month = monthOf(today);
-    await closeStaleAttendance(employee.companyId, employee.id, today);
+    await closeStaleAttendance(employee.companyId, employee.id, today, timezone);
 
     const nowMs = Date.now();
     const [monthRows, allLeaves] = await Promise.all([
@@ -48,7 +49,8 @@ export async function GET() {
       today,
       month,
       monthLabel: formatMonthLabel(month),
-      timezone: APP_TZ,
+      timezone,
+      currency: company.currency,
       now: new Date().toISOString(),
       todayAttendance,
       monthSummary: {
