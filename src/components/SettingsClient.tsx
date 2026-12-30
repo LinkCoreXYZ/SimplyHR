@@ -368,7 +368,7 @@ export function SettingsClient() {
                 <li>Go to <a href={data.constants.donationUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--blue-dark)', fontWeight: 700 }}>linkcore.xyz/make-a-donation</a> and donate BDT {data.constants.donationAmount.toLocaleString('en-US')}.</li>
                 <li>Keep your donation receipt or transaction ID.</li>
                 <li>Press “I donated — request Premium” below. Add your receipt number so we can find your donation quickly.</li>
-                <li>The LinkCore team checks the donation and enables Premium for {data.constants.premiumDays} days. You will see the new date on this page.</li>
+                <li>The LinkCore XYZ team checks the donation and enables Premium for {data.constants.premiumDays} days. You will see the new date on this page.</li>
               </ol>
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 <a href={data.constants.donationUrl} target="_blank" rel="noreferrer" className="btn btn-soft">
@@ -380,7 +380,7 @@ export function SettingsClient() {
                   <Clock3 size={21} style={{ color: 'var(--amber-dark)', flex: 'none' }} />
                   <p>
                     <strong>Request sent on {formatDateFromIso(premium.requestedAt)}.</strong>
-                    {premium.requestMessage ? ` Your note: “${premium.requestMessage}”.` : ''} The LinkCore team will enable Premium after checking the donation. For help, email {data.constants.supportEmail}.
+                    {premium.requestMessage ? ` Your note: “${premium.requestMessage}”.` : ''} The LinkCore XYZ team will enable Premium after checking the donation. For help, email {data.constants.supportEmail}.
                   </p>
                 </div>
               ) : (
