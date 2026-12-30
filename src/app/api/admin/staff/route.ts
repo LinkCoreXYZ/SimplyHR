@@ -92,7 +92,8 @@ export async function POST(request: Request) {
       bloodGroup: validateChoice(body.bloodGroup, BLOOD_GROUP_OPTIONS),
       emergencyContactName: validateText(body.emergencyContactName, 'the emergency contact name', 80),
       emergencyContactNumber: validateText(body.emergencyContactNumber, 'the emergency contact number', 40),
-      nidNumber: validateText(body.nidNumber, 'the ID number', 40),
+      nidNumber: validateText(body.nidNumber, 'the government ID number', 40),
+      passportNumber: validateText(body.passportNumber, 'the passport number', 40),
       gender: validateChoice(body.gender, GENDER_OPTIONS),
       dateOfBirth: validateDateOfBirth(body.dateOfBirth, company.timezone),
       monthlySalary: validateSalary(body.monthlySalary),
@@ -102,18 +103,18 @@ export async function POST(request: Request) {
     const inserted = await query<EmployeeDbRow>(
       `INSERT INTO employees (company_id, name, email, password_hash, job_title, department, employment_type, phone,
          profile_picture, marital_status, education, father_name, mother_name, present_address, permanent_address,
-         blood_group, emergency_contact_name, emergency_contact_number, nid_number, gender, date_of_birth,
+         blood_group, emergency_contact_name, emergency_contact_number, nid_number, passport_number, gender, date_of_birth,
          monthly_salary, joined_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21::date,$22,$23::date)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22::date,$23,$24::date)
        RETURNING id, company_id, name, email, job_title, department, employment_type, phone, profile_picture,
          marital_status, education, father_name, mother_name, present_address, permanent_address, blood_group,
-         emergency_contact_name, emergency_contact_number, nid_number, gender,
+         emergency_contact_name, emergency_contact_number, nid_number, passport_number, gender,
          to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth, monthly_salary::float8 AS monthly_salary,
          to_char(joined_at, 'YYYY-MM-DD') AS joined_at, active, created_at`,
       [companyId, name, email, passwordHash, values.jobTitle, values.department, values.employmentType, values.phone,
        values.profilePicture, values.maritalStatus, values.education, values.fatherName, values.motherName,
        values.presentAddress, values.permanentAddress, values.bloodGroup, values.emergencyContactName,
-       values.emergencyContactNumber, values.nidNumber, values.gender, values.dateOfBirth, values.monthlySalary,
+       values.emergencyContactNumber, values.nidNumber, values.passportNumber, values.gender, values.dateOfBirth, values.monthlySalary,
        values.joinedAt]
     );
 

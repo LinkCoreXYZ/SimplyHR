@@ -56,6 +56,7 @@ CREATE TABLE IF NOT EXISTS admin_profiles (
   emergency_contact_name TEXT NOT NULL DEFAULT '',
   emergency_contact_number TEXT NOT NULL DEFAULT '',
   nid_number TEXT NOT NULL DEFAULT '',
+  passport_number TEXT NOT NULL DEFAULT '',
   date_of_birth DATE,
   gender TEXT NOT NULL DEFAULT '',
   password_hash TEXT,
@@ -83,6 +84,7 @@ CREATE TABLE IF NOT EXISTS employees (
   emergency_contact_name TEXT NOT NULL DEFAULT '',
   emergency_contact_number TEXT NOT NULL DEFAULT '',
   nid_number TEXT NOT NULL DEFAULT '',
+  passport_number TEXT NOT NULL DEFAULT '',
   date_of_birth DATE,
   gender TEXT NOT NULL DEFAULT '',
   monthly_salary NUMERIC(12,2) NOT NULL DEFAULT 0,
@@ -109,6 +111,8 @@ ALTER TABLE companies ADD COLUMN IF NOT EXISTS timezone TEXT NOT NULL DEFAULT 'A
 ALTER TABLE companies ADD COLUMN IF NOT EXISTS currency TEXT NOT NULL DEFAULT 'BDT';
 
 ALTER TABLE employees ADD COLUMN IF NOT EXISTS location_id INTEGER REFERENCES locations(id) ON DELETE SET NULL;
+ALTER TABLE employees ADD COLUMN IF NOT EXISTS nid_number TEXT NOT NULL DEFAULT '';
+ALTER TABLE employees ADD COLUMN IF NOT EXISTS passport_number TEXT NOT NULL DEFAULT '';
 
 INSERT INTO locations (company_id, name, is_default)
 SELECT c.id, 'Head office', TRUE FROM companies c

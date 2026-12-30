@@ -22,6 +22,7 @@ export type EmployeeDbRow = {
   emergency_contact_name: string;
   emergency_contact_number: string;
   nid_number: string;
+  passport_number: string;
   gender: string;
   date_of_birth: string | null;
   monthly_salary: number;
@@ -33,7 +34,7 @@ export type EmployeeDbRow = {
 export const EMPLOYEE_SELECT = `
   SELECT id, company_id, name, email, job_title, department, employment_type, phone, profile_picture,
          marital_status, education, father_name, mother_name, present_address, permanent_address,
-         blood_group, emergency_contact_name, emergency_contact_number, nid_number, gender,
+         blood_group, emergency_contact_name, emergency_contact_number, nid_number, passport_number, gender,
          to_char(date_of_birth, 'YYYY-MM-DD') AS date_of_birth,
          monthly_salary::float8 AS monthly_salary,
          to_char(joined_at, 'YYYY-MM-DD') AS joined_at, active, created_at
@@ -60,6 +61,7 @@ export function mapEmployee(row: EmployeeDbRow) {
     emergencyContactName: row.emergency_contact_name || '',
     emergencyContactNumber: row.emergency_contact_number || '',
     nidNumber: row.nid_number || '',
+    passportNumber: row.passport_number || '',
     gender: row.gender || '',
     dateOfBirth: row.date_of_birth || '',
     monthlySalary: Number(row.monthly_salary),
