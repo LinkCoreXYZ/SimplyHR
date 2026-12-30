@@ -12,6 +12,7 @@ import {
   LayoutDashboard,
   ListChecks,
   LogOut,
+  MapPin,
   Megaphone,
   Settings,
   ShieldCheck,
@@ -44,6 +45,7 @@ type NavItem = {
 const ADMIN_NAV: NavItem[] = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard },
   { href: '/admin/staff', label: 'Staff', icon: UsersRound },
+  { href: '/admin/locations', label: 'Locations & offices', shortLabel: 'Offices', icon: MapPin, mobileMenu: true },
   { href: '/admin/attendance', label: 'Attendance', icon: Clock3 },
   { href: '/admin/leaves', label: 'Leave requests', shortLabel: 'Leaves', icon: CalendarCheck2 },
   { href: '/admin/payroll', label: 'Salary sheet', shortLabel: 'Salary', icon: WalletCards, mobileMenu: true },

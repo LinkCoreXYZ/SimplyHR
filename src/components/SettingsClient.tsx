@@ -341,7 +341,7 @@ export function SettingsClient() {
 
       <section className="card card-pad" style={{ marginTop: 20, maxWidth: 980 }}>
         <div className="card-head">
-          <div><h2>Plan & Premium</h2><p>Free for up to {data.constants.freeLimit} employees. Premium unlocks unlimited employees.</p></div>
+          <div><h2>Plan & Premium</h2><p>Free for up to {data.constants.freeLimit} employees and one office. Premium unlocks unlimited employees and multiple offices.</p></div>
           <Badge tone={premium.active ? 'approved' : premium.expired ? 'pending' : premium.requestedAt ? 'pending' : 'neutral'} dot>
             {premium.active ? 'Premium active' : premium.expired ? 'Premium expired' : premium.requestedAt ? 'Request pending' : 'Free plan'}
           </Badge>
@@ -352,7 +352,7 @@ export function SettingsClient() {
               <BadgeCheck size={22} style={{ color: 'var(--green)', flex: 'none' }} />
               <p>
                 <strong>Premium is active until {premium.until ? formatDateFromIso(premium.until) : '—'} ({premium.daysRemaining} days left).</strong>
-                Your team can have unlimited employees. Thank you for supporting SimplyHR.
+                Your team can have unlimited employees and multiple office locations. Thank you for supporting SimplyHR.
               </p>
             </div>
           ) : (
@@ -360,7 +360,7 @@ export function SettingsClient() {
               <div className="premium-banner">
                 <CreditCard size={22} style={{ color: 'var(--blue-dark)', flex: 'none' }} />
                 <p>
-                  <strong>{premium.expired ? 'Your Premium plan has ended.' : 'Need more than 15 employees?'}</strong>
+                  <strong>{premium.expired ? 'Your Premium plan has ended.' : 'Need more than 15 employees or more than one office?'}</strong>
                   Premium is a one-time donation of <strong style={{ display: 'inline' }}>BDT {data.constants.donationAmount.toLocaleString('en-US')}</strong> and stays active for {data.constants.premiumDays} days (one year). Currently {data.employeeCount} of {data.constants.freeLimit} free employee places are used.
                 </p>
               </div>
