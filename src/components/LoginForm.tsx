@@ -46,14 +46,14 @@ export function LoginForm() {
       ) : null}
 
       <div className="field">
-        <label htmlFor="login-email">Email address</label>
+        <label htmlFor="login-email">Email or mobile number</label>
         <input
           id="login-email"
           name="email"
           type="text"
           inputMode="text"
           autoComplete="username"
-          placeholder="you@company.com"
+          placeholder="you@company.com or mobile number"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           required
@@ -100,7 +100,7 @@ export function LoginForm() {
 
       <div className="login-help">
         <LockKeyhole size={15} />
-        <span>Business admins and staff use the email and password for their account. Need help? Write to info@linkcore.xyz.</span>
+        <span>Staff can sign in with their email or mobile number. Admins use their email. Need help? Write to info@linkcore.xyz.</span>
       </div>
     </form>
   );

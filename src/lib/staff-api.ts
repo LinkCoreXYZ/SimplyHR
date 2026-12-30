@@ -1,5 +1,5 @@
-import { normalizeEmail, ownerEmail } from '@/lib/auth';
-import { isValidDateStr, todayInTz } from '@/lib/dates';
+import { normalizeLogin, ownerEmail } from '@/lib/auth';
+import { APP_TZ, isValidDateStr, todayInTz } from '@/lib/dates';
 import { HttpError } from '@/lib/http';
 
 export type EmployeeDbRow = {
@@ -77,10 +77,14 @@ export const GENDER_OPTIONS = ['Male', 'Female', 'Other'];
 export const EMPLOYMENT_TYPES = ['Full-time', 'Part-time', 'Contract', 'Internship', 'Probation'];
 
 export function validateLogin(value: unknown): string {
-  const email = normalizeEmail(typeof value === 'string' ? value : '');
-  if (!EMAIL_PATTERN.test(email) || email.length > 254) throw new HttpError('Enter a valid email address.', 400);
-  if (email === ownerEmail()) throw new HttpError('This email is reserved. Use a different email for staff.', 409);
-  return email;
+  const login = normalizeLogin(typeof value === 'string' ? value : '');
+  if (login.includes('@')) {
+    if (!EMAIL_PATTERN.test(login) || login.length > 254) throw new HttpError('Enter a valid email address or mobile number.', 400);
+    if (login === ownerEmail()) throw new HttpError('This email is reserved. Use a different email for staff.', 409);
+    return login;
+  }
+  if (!/^\+?\d{7,20}$/.test(login)) throw new HttpError('Enter a valid email address or mobile number.', 400);
+  return login;
 }
 
 export function validatePassword(value: unknown, required: boolean): string | null {
@@ -129,10 +133,10 @@ export function validateJoinedAt(value: unknown, today: string): string {
   return value;
 }
 
-export function validateDateOfBirth(value: unknown): string | null {
+export function validateDateOfBirth(value: unknown, timeZone = APP_TZ): string | null {
   if (value === undefined || value === null || value === '') return null;
   if (typeof value !== 'string' || !isValidDateStr(value)) throw new HttpError('Choose a valid date of birth.', 400);
-  const today = todayInTz();
+  const today = todayInTz(timeZone);
   if (value > today) throw new HttpError('Date of birth cannot be in the future.', 400);
   if (value < '1900-01-01') throw new HttpError('Choose a date of birth from 1900 or later.', 400);
   return value;
