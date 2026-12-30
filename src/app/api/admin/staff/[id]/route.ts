@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { NextResponse } from 'next/server';
-import { requireAdminApi } from '@/lib/api-auth';
+import { requireAdminApi, requireAdminContext } from '@/lib/api-auth';
 import { query } from '@/lib/db';
 import { todayInTz } from '@/lib/dates';
 import { handleError, HttpError, parseId, readJson } from '@/lib/http';
@@ -29,10 +29,11 @@ export const dynamic = 'force-dynamic';
 
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   try {
-    const session = await requireAdminApi();
+    const { session, context: adminContext } = await requireAdminContext();
     const id = parseId((await context.params).id);
     const body = await readJson<Record<string, unknown>>(request);
-    const today = todayInTz();
+    const company = adminContext.company;
+    const today = todayInTz(company.timezone);
 
     const existingRows = await query<EmployeeDbRow>(`${EMPLOYEE_SELECT} WHERE id = $1 AND company_id = $2`, [id, session.companyId]);
     const existing = existingRows[0];
@@ -55,9 +56,9 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     const bloodGroup = body.bloodGroup !== undefined ? validateChoice(body.bloodGroup, BLOOD_GROUP_OPTIONS) : existing.blood_group;
     const emergencyContactName = body.emergencyContactName !== undefined ? validateText(body.emergencyContactName, 'the emergency contact name', 80) : existing.emergency_contact_name;
     const emergencyContactNumber = body.emergencyContactNumber !== undefined ? validateText(body.emergencyContactNumber, 'the emergency contact number', 40) : existing.emergency_contact_number;
-    const nidNumber = body.nidNumber !== undefined ? validateText(body.nidNumber, 'the NID number', 40) : existing.nid_number;
+    const nidNumber = body.nidNumber !== undefined ? validateText(body.nidNumber, 'the ID number', 40) : existing.nid_number;
     const gender = body.gender !== undefined ? validateChoice(body.gender, GENDER_OPTIONS) : existing.gender;
-    const dateOfBirth = body.dateOfBirth !== undefined ? validateDateOfBirth(body.dateOfBirth) : existing.date_of_birth;
+    const dateOfBirth = body.dateOfBirth !== undefined ? validateDateOfBirth(body.dateOfBirth, company.timezone) : existing.date_of_birth;
     const monthlySalary = body.monthlySalary !== undefined ? validateSalary(body.monthlySalary) : Number(existing.monthly_salary);
     const joinedAt = body.joinedAt !== undefined ? validateJoinedAt(body.joinedAt, today) : existing.joined_at;
     let active = existing.active;

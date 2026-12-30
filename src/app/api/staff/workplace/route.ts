@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { requireActiveStaffApi } from '@/lib/api-auth';
 import { query } from '@/lib/db';
+import { todayInTz } from '@/lib/dates';
 import { mapRecord } from '@/lib/hr-records';
 import { handleError } from '@/lib/http';
 
@@ -23,7 +24,7 @@ export async function GET() {
          ORDER BY updated_at DESC, id DESC LIMIT 300`,
         [session.companyId, employeeKey]
       ),
-      query<{ name: string; logo: string }>('SELECT name, logo FROM companies WHERE id = $1', [session.companyId]),
+      query<{ name: string; logo: string; timezone: string }>('SELECT name, logo, timezone FROM companies WHERE id = $1', [session.companyId]),
     ]);
 
     const byModule = (module: string) =>
@@ -31,6 +32,8 @@ export async function GET() {
 
     return NextResponse.json({
       company: { name: companyRows[0]?.name || '', logo: companyRows[0]?.logo || '' },
+      today: todayInTz(companyRows[0]?.timezone || undefined),
+      timezone: companyRows[0]?.timezone || '',
       announcements: byModule('announcements'),
       holidays: byModule('holidays'),
       onboarding: byModule('onboarding'),
