@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     if (context.premium.requestedAt) {
       return NextResponse.json({
         ok: true,
-        message: 'Your Premium request is already with the LinkCore team. We will enable it after checking your donation.',
+        message: 'Your Premium request is already with the LinkCore XYZ team. We will enable it after checking your donation.',
       });
     }
     const body = await readJson<{ message?: unknown }>(request);
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: true,
-        message: 'Your Premium request was received. The LinkCore team will enable it after checking your donation.',
+        message: 'Your Premium request was received. The LinkCore XYZ team will enable it after checking your donation.',
       },
       { status: 201 }
     );
